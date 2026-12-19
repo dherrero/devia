@@ -3,6 +3,7 @@
     "brand": "Devia",
     "menuLabel": "Open menu",
     "langLabel": "Language",
+    "githubLabel": "Devia on GitHub",
     "heroVersionLabel": "Latest version: v",
     "publishedOn": " · released on ",
     "nav": {

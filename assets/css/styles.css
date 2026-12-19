@@ -60,6 +60,8 @@ a:hover { text-decoration-color: var(--color-accent); }
 .nav-links { display: flex; align-items: center; gap: var(--space-lg); }
 .nav-links > a:not(.key) { font-family: var(--font-display); font-weight: 500; font-size: var(--text-md); text-decoration: none; padding-block: var(--space-xs); border-bottom: var(--rule-hair) solid transparent; }
 .nav-links > a:not(.key):hover, .nav-links > a[aria-current="page"]:not(.key) { border-bottom-color: var(--color-accent); }
+.nav-links > a.github-link { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; padding: 0; border-bottom: 0; color: var(--color-ink); }
+.nav-links > a.github-link:hover { color: var(--color-accent); }
 .nav-links a:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; transition: none; }
 .nav-toggle { display: none; }
 .lang-select {
@@ -81,6 +83,7 @@ a:hover { text-decoration-color: var(--color-accent); }
   .nav-toggle { display: inline-flex; }
   .nav-links { display: none; flex-direction: column; align-items: stretch; width: 100%; gap: var(--space-md); padding-block: var(--space-md); border-top: var(--rule-hair) solid var(--color-rule); }
   .nav.nav-open .nav-links { display: flex; }
+  .nav-links > a.github-link { align-self: flex-start; }
 }
 
 /* -------------------------------------------------------------------- hero */
