@@ -52,6 +52,11 @@
         "body": "Repository-Status, Inline-Diffs und Branch-Wechsel. Kommentiere Zeilen im Diff und sende sie dem Agenten als Review. Bis zu vier Agenten parallel, jeder isoliert in seinem eigenen git worktree."
       },
       {
+        "id": "rutinas",
+        "title": "Geplante Routinen",
+        "body": "Plane KI-Arbeit, die Devia selbst startet: einmalig, täglich, wöchentlich, alle N Stunden oder per Cron. Ein freier Prompt oder der Zyklus eines wiederverwendbaren Kanban, im eigenen Worktree und mit optionalem PR, solange Devia geöffnet ist."
+      },
+      {
         "id": "remoto",
         "title": "Fernsteuerung und Plattform",
         "body": "Steuere deine Agenten per Telegram, auch mit Dateiversand, solange Devia geöffnet ist. Integriertes Terminal, Docker Compose und Öffnen in deiner IDE, unter Windows, macOS und Linux."
@@ -231,6 +236,16 @@
             ]
           },
           {
+            "title": "Geplante Routinen",
+            "items": [
+              "Plane eine Routine, damit Devia einen Agenten startet, ohne dass du davorsitzt: einmalig, täglich, wöchentlich, alle N Stunden oder mit einem Cron-Ausdruck, in deiner Ortszeit.",
+              "Die Aktion ist ein freier Prompt oder der Zyklus einer Kanban-Spec: Jeder Lauf bringt die Aufgaben des Boards voran, und am Ende einer wiederkehrenden Routine legt Devia sie für die nächste Runde zurück ins Backlog.",
+              "Jeder Lauf ist eine Hintergrundsitzung mit eigenem Verlauf (die letzten 50) und konkurriert nicht mit deiner. Du kannst eine Routine pausieren oder sofort ausführen.",
+              "Optional läuft sie in einem eigenen Git-Worktree. Ist die Arbeit abgeschlossen, committet und pusht Devia, öffnet den Pull Request mit <code>gh</code> und räumt den Worktree auf.",
+              "Sie läuft immer im Yolo-Modus, ohne nach Berechtigungen zu fragen, und nur solange Devia geöffnet ist. Sie meldet sich nicht über Telegram."
+            ]
+          },
+          {
             "title": "Git und Review",
             "items": [
               "Live-Repository-Status in der Fußzeile (Branch, nicht committete Änderungen, Commits im Rückstand) und Branch-Auswahl mit Suche; Pull erfolgt immer als Fast-Forward.",
@@ -238,7 +253,7 @@
               "Klicke auf eine beliebige Zeile des Diffs, um einen Kommentar zu schreiben; du kannst mehrere hinterlassen, bearbeiten oder löschen.",
               "Zur Review senden macht aus den Kommentaren einen <code>revisa:</code>-Prompt (Datei, Zeile und Kommentar), der im Eingabefeld bleibt, damit du ihn an den Agenten sendest.",
               "Snapshots mit Wiederherstellung der MCP-, Skills- und Sub-Agenten-Konfiguration, bevor sie geändert wird.",
-              "Commits, Pushes und Pull Requests erledigt der Agent mit seinen eigenen Werkzeugen: Devia erstellt sie nicht selbst."
+              "Commits, Pushes und Pull Requests macht der Agent mit seinen eigenen Werkzeugen. Devia macht sie nur selbst, am Ende einer Routine mit optionalem PR."
             ]
           },
           {
@@ -283,6 +298,7 @@
           "Manager für MCP, Skills und Sub-Agenten.",
           "Interaktive Karten zum Fragen, Freigeben von Plänen und Prüfen von Änderungen.",
           "Zeilenweise Review-Kommentare, die an den Agenten gesendet werden.",
+          "Geplante Routinen: Prompts oder Kanban-Zyklen zu einer Uhrzeit oder mit einer Frequenz starten.",
           "Fernsteuerung per Telegram, mit Dateiversand.",
           "Terminal, Docker Compose und Öffnen in IDEs."
         ],
@@ -294,14 +310,15 @@
           "Eigene Agenten: nur solche, die ACP sprechen.",
           "Diktat per Sprache: nur auf Spanisch, und die Funktion in der paketierten Version muss noch verifiziert werden.",
           "Oberfläche in 11 Sprachen: Spanisch und Englisch sind vollständig; in den übrigen kann es unübersetzte Texte geben.",
-          "Telegram: nur solange Devia geöffnet ist, mit einem einzigen autorisierten Chat und ohne interaktive Karten."
+          "Telegram: nur solange Devia geöffnet ist, mit einem einzigen autorisierten Chat und ohne interaktive Karten.",
+          "Routinen: Sie laufen nur, solange Devia geöffnet ist, immer im Yolo-Modus und ohne Telegram-Hinweise."
         ],
         "missing": [
-          "Commits erstellen, pushen oder Pull Requests öffnen über die Oberfläche.",
+          "Commits erstellen, pushen oder Pull Requests von Hand über die Oberfläche öffnen: Nur eine Routine mit optionalem PR tut das, im Code.",
           "GitHub, GitLab, Linear oder Jira als Aufgabenquelle nutzen.",
           "Integrierter Dateieditor: Der Projektbaum ist schreibgeschützt und Dateien öffnen sich in deiner IDE.",
           "Ein Koordinator, der mehrere Worker-Agenten startet und überwacht. Heute ist die Parallelität die geteilte Ansicht, von dir gesteuert.",
-          "Geplante oder ereignisgesteuerte Automatisierungen.",
+          "Durch Ereignisse ausgelöste Automatisierungen (Webhooks, Pull Requests).",
           "Ausführung auf Remote-Servern per SSH, in der Cloud oder ohne grafische Oberfläche.",
           "Eine native Mobile-App: Das Smartphone nutzt du über Telegram.",
           "Ein Plugin-System für Panels oder Themes von Drittanbietern.",
@@ -406,7 +423,10 @@
       "remoto": "Fernsteuerung per Telegram in den Einstellungen",
       "arbol": "Datei-Explorer des Projekts mit dem Git-Status",
       "apariencia": "Themes: Violet und Navy, hell und dunkel",
-      "tema": "Die App im dunklen Theme"
+      "tema": "Die App im dunklen Theme",
+      "rutinas": "Routinen des Projekts mit dem Verlauf ihrer Läufe",
+      "rutinasFormulario": "Formular einer Routine: Aktion, Zeitplan, Agent und Worktree",
+      "rutinasEjecucion": "Sitzung eines Routinelaufs im Hintergrund"
     }
   },
   "descargas": {
