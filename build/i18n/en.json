@@ -3,6 +3,7 @@
     "brand": "Devia",
     "menuLabel": "Open menu",
     "langLabel": "Language",
+    "githubLabel": "Devia on GitHub",
     "heroVersionLabel": "Latest version: v",
     "publishedOn": " · released on ",
     "nav": {
@@ -206,7 +207,9 @@
               "With Claude Code, Devia resumes the session on its own after a usage limit, as long as the app stays open.",
               "Context used, cost, tokens, and compactions for each session, computed locally.",
               "Per-project instruction queue: queue prompts while the agent works, reorder them with drag and drop, pause and resume.",
-              "Claude Code sub-agent calls appear nested in the chat."
+              "Claude Code sub-agent calls appear nested in the chat.",
+              "Agent per project and per session: the session one wins, then the project one, then the global one in Settings.",
+              "When an agent fails, Devia explains what happened, why and what to do, with actions in the chat. Checked against Claude Code, Pi and OpenCode; the rest are not verified against the real CLI."
             ]
           },
           {
@@ -232,7 +235,9 @@
               "Per-project kanban with specs, tasks, and dependencies that the agent reads and updates over MCP (<code>devia-kanban</code>). The state lives outside the repository.",
               "Devia Method: a development method of its own (skills and a bootstrap prompt) that Devia delivers to every agent, switchable per project.",
               "Interactive cards for any agent: questions, plan approval, change review, confirmations, and selection. Desktop only.",
-              "A manager for skills, local or from GitHub, and for reusable sub-agents that Devia syncs with each CLI."
+              "A manager for skills, local or from GitHub, and for reusable sub-agents that Devia syncs with each CLI.",
+              "When a task is closed, a plan approved or a spec finished, Devia suggests a clean cut if the context is heavy: it saves a checkpoint and offers to continue in a fresh session.",
+              "An agent can hand the work of a task to another installed agent, and two agents can review the same change separately. It is off by default and has only been tested with simulations."
             ]
           },
           {
@@ -257,6 +262,15 @@
             ]
           },
           {
+            "title": "Security and control",
+            "items": [
+              "What an agent saves to memory waits for your approval in Settings, Memory section: approve it, edit it or reject it. Until then no agent recalls it. It is on by default and it is a filter, not a sandbox.",
+              "Before a skill or an MCP server is installed, Devia scans it and shows what it found; serious findings need your explicit confirmation. It is a detector, not a guarantee.",
+              "Warnings about risky calls from any agent (recursive deletes, force-push, hard reset, writing secrets): Devia warns or stops the run depending on the rule. It acts after the agent made the call, so it is not a sandbox.",
+              "Audit log of every tool call, stored in the application user data folder."
+            ]
+          },
+          {
             "title": "MCP servers",
             "items": [
               "Model Context Protocol server manager with a starter catalog: install, enable, and test servers. Devia writes the configuration in the native format of 9 agents.",
@@ -268,7 +282,9 @@
             "items": [
               "Start runs, switch mode or agent, check status (branch, context used, cost), and chat with the agent from Telegram.",
               "Send attachments to the agent and receive the files it generates. Optional mirror of the desktop conversation.",
-              "It only works while Devia is open and serves a single authorized chat. Interactive cards are not shown on Telegram: the agent asks in plain text."
+              "Questions, confirmations, agent assignment and plan approval reach Telegram as buttons. Reviewing changes and picking files only exist on the desktop.",
+              "If the Claude Code login expires, Devia sends you the sign-in link in the chat and takes the code you paste back.",
+              "It only works while Devia is open and serves a single authorized chat."
             ]
           },
           {
@@ -278,10 +294,10 @@
               "Docker Compose orchestration: deploy, down, and logs per project.",
               "Attachments of any type (up to 50 MB per file) and an archive of the files the agent generates.",
               "Local voice dictation; today in Spanish only.",
-              "Audit log of every tool call.",
               "Automatic updates of installed builds (on Linux, AppImage only).",
               "Light or dark theme, Violet and Navy families, and optional square borders.",
-              "Project file explorer with the git status of each file."
+              "Project file explorer with the git status of each file; a click opens the file in the built-in editor.",
+              "Built-in editor (CodeMirror 6) to change a file without spending the agent tokens: manual save, a warning if the file changed on disk, UTF-8 only up to 1 MiB, and no autosave or create, rename or delete."
             ]
           }
         ]
@@ -300,7 +316,10 @@
           "Per-line review comments sent to the agent.",
           "Scheduled routines: launch prompts or kanban cycles at a time or on a frequency.",
           "Remote control over Telegram, with file delivery.",
-          "Terminal, Docker Compose, and opening in IDEs."
+          "Terminal, Docker Compose, and opening in IDEs.",
+          "Editing project files with the built-in editor: manual save, UTF-8 only up to 1 MiB, no autosave or create, rename or delete. Not yet verified in the packaged build.",
+          "Choosing the agent per project and per session, and explaining agent errors.",
+          "Approving the memory the agent saves, scanning skills and MCP servers before installing them and warning about risky calls (detectors, not a sandbox)."
         ],
         "partial": [
           "Session import: only from Claude Code, Codex, and Grok.",
@@ -310,14 +329,13 @@
           "Your own agents: only those that speak ACP.",
           "Voice dictation: Spanish only, and how it behaves in the packaged build is still to be verified.",
           "Interface in 11 languages: Spanish and English are complete; the rest may show untranslated text.",
-          "Telegram: only while Devia is open, with a single authorized chat, and without interactive cards.",
-          "Routines: they only run while Devia is open, always in yolo mode and without Telegram notices."
+          "Telegram: only while Devia is open, with a single authorized chat, and without change review or file picking (desktop only).",
+          "Routines: they only run while Devia is open, always in yolo mode and without Telegram notices.",
+          "Workers of other agents and review by two agents: they exist, are off by default and have only been tested with simulations."
         ],
         "missing": [
           "Creating commits, pushing, or opening pull requests by hand from the interface: only a routine with the optional PR does it, in code.",
           "Using GitHub, GitLab, Linear, or Jira as a task source.",
-          "A built-in file editor: the project tree is read-only and files open in your IDE.",
-          "A coordinator that launches and supervises several worker agents. Today parallelism is the split view, driven by you.",
           "Event-triggered automations (webhooks, pull requests).",
           "Running on remote servers over SSH, in the cloud, or headless.",
           "A native mobile app: the phone is used through Telegram.",
@@ -337,8 +355,20 @@
             "content": "Settings: workspace, active agent, language… (secrets such as the Telegram token are stored encrypted)"
           },
           {
+            "path": "<code>state.json</code>",
+            "content": "App state: pinned projects and the preferred agent of each project"
+          },
+          {
+            "path": "<code>queues.json</code>",
+            "content": "Queue of pending instructions"
+          },
+          {
+            "path": "<code>routines.json</code>",
+            "content": "Scheduled routines and their run history"
+          },
+          {
             "path": "<code>projects/&lt;key&gt;/</code>",
-            "content": "Per-project data: kanban board (<code>kanban.json</code>), memory (<code>memory.json</code>), and chat history (<code>session-&lt;id&gt;.json</code>)"
+            "content": "Per-project data: Kanban board (<code>kanban.json</code>), memory (<code>memory.json</code>), what the agent proposes and you have not approved yet (<code>memory-pending.json</code>) and the chat history (<code>session-&lt;id&gt;.json</code>)"
           },
           {
             "path": "<code>memory-global.json</code>",
@@ -363,6 +393,14 @@
           {
             "path": "<code>outbox-archive/</code>",
             "content": "Files generated by the agent"
+          },
+          {
+            "path": "<code>code-graph/</code>",
+            "content": "Code graph indexes of each project"
+          },
+          {
+            "path": "<code>kits/</code>",
+            "content": "Downloaded starter kits, such as Devia Method"
           }
         ],
         "outro": "To back up your Devia, just copy that folder. Deleting it returns the app to its initial state. The audit log of tool calls is kept separately, in the application’s user data folder."
@@ -426,7 +464,9 @@
       "tema": "The app in dark theme",
       "rutinas": "Project routines with their run history",
       "rutinasFormulario": "A routine form: action, schedule, agent and worktree",
-      "rutinasEjecucion": "The session of a routine run, in the background"
+      "rutinasEjecucion": "The session of a routine run, in the background",
+      "editor": "Built-in editor with a project file open and the file explorer",
+      "memoria": "Settings, Memory: lessons the agent proposes, waiting for your approval"
     }
   },
   "descargas": {

@@ -3,6 +3,7 @@
     "brand": "Devia",
     "menuLabel": "Obrir menú",
     "langLabel": "Idioma",
+    "githubLabel": "Devia a GitHub",
     "heroVersionLabel": "Última versió: v",
     "publishedOn": " · publicada el ",
     "nav": {
@@ -206,7 +207,9 @@
               "Amb Claude Code, Devia reprén la sessió soleta després d'un límit d'ús, mentre l'app continue oberta.",
               "Context usat, cost, tokens i compactacions de cada sessió, calculats en local.",
               "Cua d'instruccions per projecte: encua prompts mentre l'agent treballa, reordena'ls amb arrossegar i soltar, pausa i reprén.",
-              "Les crides dels sub-agents de Claude Code apareixen aniuades en el xat."
+              "Les crides dels sub-agents de Claude Code apareixen aniuades en el xat.",
+              "Agent per projecte i per sessió: mana el de la sessió, després el del projecte i finalment el global de Configuració.",
+              "Quan un agent falla, Devia explica què ha passat, per què i què fer, amb accions al xat. Contrastat amb Claude Code, Pi i OpenCode; amb la resta, sense verificar amb el CLI real."
             ]
           },
           {
@@ -232,7 +235,9 @@
               "Kanban per projecte amb specs, tasques i dependències que l'agent llig i actualitza per MCP (<code>devia-kanban</code>). L'estat viu fora del repositori.",
               "Devia Method: un mètode de desenvolupament propi (skills i prompt d'arrancada) que Devia lliura a tots els agents, activable per projecte.",
               "Targetes interactives per a qualsevol agent: preguntes, aprovació de plans, revisió de canvis, confirmacions i selecció. Només en escriptori.",
-              "Gestor de skills, locals o des de GitHub, i de sub-agents reutilitzables que Devia sincronitza amb cada CLI."
+              "Gestor de skills, locals o des de GitHub, i de sub-agents reutilitzables que Devia sincronitza amb cada CLI.",
+              "En tancar una tasca, aprovar un pla o acabar un spec, Devia suggereix un tall net si el context està ple: guarda un punt de control i ofereix continuar en una sessió nova.",
+              "Un agent pot encarregar el treball d'una tasca a un altre agent instal·lat, i dos agents poden revisar el mateix canvi per separat. Està desactivat per defecte i només s'ha provat amb simulacions."
             ]
           },
           {
@@ -257,6 +262,15 @@
             ]
           },
           {
+            "title": "Seguretat i control",
+            "items": [
+              "El que un agent guarda a la memòria espera la teua aprovació a Configuració, secció Memòria: aprova-ho, edita-ho o rebutja-ho. Fins llavors cap agent ho recorda. Ve activat per defecte i és un filtre, no un sandbox.",
+              "Abans d'instal·lar una skill o un servidor MCP, Devia l'analitza i t'ensenya el que troba; les troballes greus exigeixen que les confirmes de manera explícita. És un detector, no una garantia.",
+              "Avisos sobre crides de risc de qualsevol agent (esborrats recursius, force-push, reset dur, escriptura de secrets): Devia avisa o talla l'execució segons la regla. Actua després de la crida de l'agent, així que no és un sandbox.",
+              "Registre d'auditoria de cada tool-call, guardat a la carpeta de dades d'usuari de l'aplicació."
+            ]
+          },
+          {
             "title": "Servidors MCP",
             "items": [
               "Gestor de servidors Model Context Protocol amb un catàleg inicial: instal·la, activa i prova servidors. Devia escriu la configuració en el format natiu de 9 agents.",
@@ -268,7 +282,9 @@
             "items": [
               "Llança execucions, canvia de mode o d'agent, consulta l'estat (branca, context usat, cost) i conversa amb l'agent des de Telegram.",
               "Enviament d'adjunts a l'agent i recepció dels fitxers que genera. Mirall opcional de la conversa d'escriptori.",
-              "Només funciona mentre Devia està obert i atén un únic xat autoritzat. Les targetes interactives no es mostren en Telegram: l'agent pregunta en text."
+              "Les preguntes, les confirmacions, l'assignació d'agents i l'aprovació de plans arriben a Telegram com a botons. La revisió de canvis i la selecció de fitxers només existeixen a l'escriptori.",
+              "Si el login de Claude Code caduca, Devia t'envia l'enllaç d'accés pel xat i rep el codi que li apegues.",
+              "Només funciona mentre Devia està obert i atén un únic xat autoritzat."
             ]
           },
           {
@@ -278,10 +294,10 @@
               "Orquestració de Docker Compose: deploy, down i logs per projecte.",
               "Adjunts de qualsevol tipus (fins a 50 MB per fitxer) i arxiu dels fitxers que genera l'agent.",
               "Dictat per veu local; hui només en espanyol.",
-              "Registre d'auditoria de cada tool-call.",
               "Actualització automàtica de les instal·lacions (en Linux, només amb AppImage).",
               "Tema clar o fosc, famílies Violet i Navy i vores quadrades opcionals.",
-              "Explorador de fitxers del projecte amb l'estat de git de cada fitxer."
+              "Explorador de fitxers del projecte amb l'estat de git de cada fitxer; un clic obri el fitxer a l'editor integrat.",
+              "Editor integrat (CodeMirror 6) per tocar un fitxer sense gastar tokens de l'agent: guardat manual, avís si el fitxer ha canviat al disc, només UTF-8 fins a 1 MiB i sense autoguardat ni crear, canviar de nom o esborrar."
             ]
           }
         ]
@@ -300,7 +316,10 @@
           "Comentaris de revisió per línia enviats a l'agent.",
           "Rutines programades: llançar prompts o cicles de kanban a una hora o amb una freqüència.",
           "Control remot per Telegram, amb enviament de fitxers.",
-          "Terminal, Docker Compose i obertura en IDEs."
+          "Terminal, Docker Compose i obertura en IDEs.",
+          "Editar fitxers del projecte amb l'editor integrat: guardat manual, només UTF-8 fins a 1 MiB, sense autoguardat ni crear, canviar de nom o esborrar. Encara sense verificar a la versió empaquetada.",
+          "Triar l'agent per projecte i per sessió, i explicar els errors dels agents.",
+          "Aprovar la memòria que guarda l'agent, analitzar skills i servidors MCP abans d'instal·lar-los i avisar de crides de risc (detectors, no un sandbox)."
         ],
         "partial": [
           "Importar sessions: només des de Claude Code, Codex i Grok.",
@@ -310,14 +329,13 @@
           "Agents propis: només els que parlen ACP.",
           "Dictat per veu: només en espanyol, i el seu funcionament en la versió empaquetada està pendent de verificar.",
           "Interfície en 11 idiomes: espanyol i anglés estan complets; en la resta pot haver-hi textos sense traduir.",
-          "Telegram: només mentre Devia està obert, amb un únic xat autoritzat, i sense targetes interactives.",
-          "Rutines: només s'executen amb Devia obert, sempre en mode yolo i sense avisos per Telegram."
+          "Telegram: només mentre Devia està obert, amb un únic xat autoritzat, i sense revisió de canvis ni selecció de fitxers (només a l'escriptori).",
+          "Rutines: només s'executen amb Devia obert, sempre en mode yolo i sense avisos per Telegram.",
+          "Workers d'altres agents i revisió per dos agents: existeixen, estan desactivats per defecte i només s'han provat amb simulacions."
         ],
         "missing": [
           "Crear commits, fer push o obrir pull requests a mà des de la interfície: només una rutina amb PR opcional ho fa, en codi.",
           "Usar GitHub, GitLab, Linear o Jira com a font de tasques.",
-          "Editor de fitxers integrat: l'arbre del projecte és de només lectura i els fitxers s'obrin en el teu IDE.",
-          "Un coordinador que llance i supervise diversos agents treballadors. Hui el paral·lelisme és la vista dividida, dirigida per tu.",
           "Automatitzacions disparades per esdeveniments (webhooks, pull requests).",
           "Executar en servidors remots per SSH, en el núvol o sense interfície gràfica.",
           "Una app mòbil nativa: el mòbil s'usa a través de Telegram.",
@@ -337,8 +355,20 @@
             "content": "Configuració: workspace, agent actiu, idioma… (els secrets, com el token de Telegram, es guarden xifrats)"
           },
           {
+            "path": "<code>state.json</code>",
+            "content": "Estat de l'app: projectes fixats i agent preferit de cada projecte"
+          },
+          {
+            "path": "<code>queues.json</code>",
+            "content": "Cua d'instruccions pendents"
+          },
+          {
+            "path": "<code>routines.json</code>",
+            "content": "Rutines programades i el seu historial d'execucions"
+          },
+          {
             "path": "<code>projects/&lt;clau&gt;/</code>",
-            "content": "Dades per projecte: tauler Kanban (<code>kanban.json</code>), memòria (<code>memory.json</code>) i l'historial de xat (<code>session-&lt;id&gt;.json</code>)"
+            "content": "Dades per projecte: tauler Kanban (<code>kanban.json</code>), memòria (<code>memory.json</code>), el que l'agent proposa i encara no has aprovat (<code>memory-pending.json</code>) i l'historial de xat (<code>session-&lt;id&gt;.json</code>)"
           },
           {
             "path": "<code>memory-global.json</code>",
@@ -363,6 +393,14 @@
           {
             "path": "<code>outbox-archive/</code>",
             "content": "Fitxers generats per l'agent"
+          },
+          {
+            "path": "<code>code-graph/</code>",
+            "content": "Índexs del graf de codi de cada projecte"
+          },
+          {
+            "path": "<code>kits/</code>",
+            "content": "Kits inicials descarregats, com Devia Method"
           }
         ],
         "outro": "Per a fer còpia de seguretat del teu Devia basta amb copiar eixa carpeta. Esborrar-la torna l'app al seu estat inicial. El registre d'auditoria de les tool-calls es guarda a part, en la carpeta de dades d'usuari de l'aplicació."
@@ -426,7 +464,9 @@
       "tema": "L'app en tema fosc",
       "rutinas": "Rutines del projecte amb el seu historial d'execucions",
       "rutinasFormulario": "Formulari d'una rutina: acció, horari, agent i worktree",
-      "rutinasEjecucion": "Sessió d'una execució de rutina en segon pla"
+      "rutinasEjecucion": "Sessió d'una execució de rutina en segon pla",
+      "editor": "Editor integrat amb un fitxer del projecte obert i l'explorador de fitxers",
+      "memoria": "Configuració, Memòria: lliçons que proposa l'agent a l'espera de la teua aprovació"
     }
   },
   "descargas": {

@@ -53,6 +53,7 @@
           <option value="../../../i18n/ar/docs/" data-lang="ar">العربية</option>
           </select>
         </label>
+        <a class="github-link" href="https://github.com/dherrero/devia-app" target="_blank" rel="noopener" aria-label="Devia sur GitHub" title="Devia sur GitHub"><svg viewBox="0 0 16 16" width="22" height="22" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
         <a href="../../../i18n/fr/descargas/" class="key key-sm key-primary">Télécharger</a>
       </div>
     </nav>
@@ -149,6 +150,8 @@
           <li>Contexte utilisé, coût, tokens et compactages de chaque session, calculés en local.</li>
           <li>File d’instructions par projet : mettez des prompts en file pendant que l’agent travaille, réordonnez-les par glisser-déposer, mettez en pause et reprenez.</li>
           <li>Les appels des sous-agents de Claude Code apparaissent imbriqués dans le chat.</li>
+          <li>Agent par projet et par session : celui de la session l'emporte, puis celui du projet, puis le global de Configuration.</li>
+          <li>Quand un agent échoue, Devia explique ce qui s'est passé, pourquoi et que faire, avec des actions dans le chat. Vérifié avec Claude Code, Pi et OpenCode ; pour les autres, non vérifié avec le vrai CLI.</li>
         </ul>
         <figure class="doc-figure">
           <img src="../../../assets/img/captures/agentes.webp" alt="CLI d’agents détectés et réglages de chacun" width="2880" height="1800" loading="lazy" decoding="async">
@@ -188,6 +191,8 @@
           <li>Devia Method : une méthode de développement maison (skills et prompt de démarrage) que Devia fournit à tous les agents, activable par projet.</li>
           <li>Cartes interactives pour n’importe quel agent : questions, approbation de plans, relecture de modifications, confirmations et sélection. Uniquement sur le bureau.</li>
           <li>Gestionnaire de skills, locaux ou depuis GitHub, et de sous-agents réutilisables que Devia synchronise avec chaque CLI.</li>
+          <li>À la fermeture d'une tâche, à l'approbation d'un plan ou à la fin d'une spec, Devia suggère une coupure nette si le contexte est chargé : il enregistre un point de contrôle et propose de continuer dans une nouvelle session.</li>
+          <li>Un agent peut confier le travail d'une tâche à un autre agent installé, et deux agents peuvent relire séparément le même changement. C'est désactivé par défaut et seulement testé avec des simulations.</li>
         </ul>
         <figure class="doc-figure">
           <img src="../../../assets/img/captures/kanban.webp" alt="Kanban du projet avec specs et tâches" width="2880" height="1800" loading="lazy" decoding="async">
@@ -249,6 +254,18 @@
           <figcaption>Sélecteur de branches depuis le pied de la fenêtre</figcaption>
         </figure>
 
+        <h3>Sécurité et contrôle</h3>
+        <ul>
+          <li>Ce qu'un agent enregistre en mémoire attend votre approbation dans Configuration, section Mémoire : approuvez-le, modifiez-le ou rejetez-le. Jusque-là, aucun agent ne s'en souvient. C'est activé par défaut et c'est un filtre, pas un sandbox.</li>
+          <li>Avant d'installer une skill ou un serveur MCP, Devia l'analyse et vous montre ce qu'il trouve ; les résultats graves exigent une confirmation explicite. C'est un détecteur, pas une garantie.</li>
+          <li>Avertissements sur les appels risqués de n'importe quel agent (suppressions récursives, force-push, reset dur, écriture de secrets) : Devia avertit ou coupe l'exécution selon la règle. Il agit après l'appel de l'agent, ce n'est donc pas un sandbox.</li>
+          <li>Journal d'audit de chaque tool-call, stocké dans le dossier de données utilisateur de l'application.</li>
+        </ul>
+        <figure class="doc-figure">
+          <img src="../../../assets/img/captures/memoria.webp" alt="Configuration, Mémoire : leçons proposées par l'agent, en attente de votre approbation" width="2880" height="1800" loading="lazy" decoding="async">
+          <figcaption>Configuration, Mémoire : leçons proposées par l'agent, en attente de votre approbation</figcaption>
+        </figure>
+
         <h3>Serveurs MCP</h3>
         <ul>
           <li>Gestionnaire de serveurs Model Context Protocol avec un catalogue initial : installez, activez et testez des serveurs. Devia écrit la configuration dans le format natif de 9 agents.</li>
@@ -263,7 +280,9 @@
         <ul>
           <li>Lancez des exécutions, changez de mode ou d’agent, consultez l’état (branche, contexte utilisé, coût) et conversez avec l’agent depuis Telegram.</li>
           <li>Envoi de pièces jointes à l’agent et réception des fichiers qu’il génère. Miroir optionnel de la conversation du bureau.</li>
-          <li>Ne fonctionne que tant que Devia est ouvert et ne répond qu’à un seul chat autorisé. Les cartes interactives ne s’affichent pas dans Telegram : l’agent pose ses questions en texte.</li>
+          <li>Les questions, les confirmations, l'attribution des agents et l'approbation des plans arrivent sur Telegram sous forme de boutons. La revue des changements et le choix de fichiers n'existent que sur le bureau.</li>
+          <li>Si le login de Claude Code expire, Devia vous envoie le lien de connexion dans le chat et reçoit le code que vous collez.</li>
+          <li>Il ne fonctionne que tant que Devia est ouvert et ne sert qu'un seul chat autorisé.</li>
         </ul>
         <figure class="doc-figure">
           <img src="../../../assets/img/captures/remoto.webp" alt="Télécommande via Telegram dans les Paramètres" width="2880" height="1800" loading="lazy" decoding="async">
@@ -276,14 +295,18 @@
           <li>Orchestration de Docker Compose : deploy, down et logs par projet.</li>
           <li>Pièces jointes de tout type (jusqu’à 50 Mo par fichier) et archive des fichiers générés par l’agent.</li>
           <li>Dictée vocale locale ; aujourd’hui uniquement en espagnol.</li>
-          <li>Journal d’audit de chaque tool-call.</li>
           <li>Mise à jour automatique des installations (sous Linux, uniquement avec AppImage).</li>
           <li>Thème clair ou sombre, familles Violet et Navy et bords carrés en option.</li>
-          <li>Explorateur de fichiers du projet avec l’état git de chaque fichier.</li>
+          <li>Explorateur de fichiers du projet avec l'état git de chaque fichier ; un clic ouvre le fichier dans l'éditeur intégré.</li>
+          <li>Éditeur intégré (CodeMirror 6) pour modifier un fichier sans dépenser de tokens de l'agent : enregistrement manuel, avertissement si le fichier a changé sur le disque, UTF-8 uniquement jusqu'à 1 Mio, sans enregistrement automatique ni création, renommage ou suppression.</li>
         </ul>
         <figure class="doc-figure">
           <img src="../../../assets/img/captures/arbol.webp" alt="Explorateur de fichiers du projet avec l’état git" width="2880" height="1800" loading="lazy" decoding="async">
           <figcaption>Explorateur de fichiers du projet avec l’état git</figcaption>
+        </figure>
+        <figure class="doc-figure">
+          <img src="../../../assets/img/captures/editor.webp" alt="Éditeur intégré avec un fichier du projet ouvert et l'explorateur de fichiers" width="2880" height="1800" loading="lazy" decoding="async">
+          <figcaption>Éditeur intégré avec un fichier du projet ouvert et l'explorateur de fichiers</figcaption>
         </figure>
         <figure class="doc-figure">
           <img src="../../../assets/img/captures/apariencia.webp" alt="Thèmes : Violet et Navy, clair et sombre" width="2880" height="1800" loading="lazy" decoding="async">
@@ -311,6 +334,9 @@
           <li>Routines planifiées : lancer des prompts ou des cycles de kanban à une heure ou à une fréquence donnée.</li>
           <li>Télécommande via Telegram, avec envoi de fichiers.</li>
           <li>Terminal, Docker Compose et ouverture dans des IDE.</li>
+          <li>Modifier les fichiers du projet avec l'éditeur intégré : enregistrement manuel, UTF-8 uniquement jusqu'à 1 Mio, sans enregistrement automatique ni création, renommage ou suppression. Pas encore vérifié dans la version empaquetée.</li>
+          <li>Choisir l'agent par projet et par session, et expliquer les erreurs des agents.</li>
+          <li>Approuver la mémoire que l'agent enregistre, analyser les skills et les serveurs MCP avant de les installer et avertir des appels risqués (détecteurs, pas un sandbox).</li>
             </ul>
           </div>
           <div class="cap">
@@ -323,8 +349,9 @@
           <li>Agents personnalisés : uniquement ceux qui parlent ACP.</li>
           <li>Dictée vocale : uniquement en espagnol, et son fonctionnement dans la version empaquetée reste à vérifier.</li>
           <li>Interface en 11 langues : l’espagnol et l’anglais sont complets ; dans les autres, certains textes peuvent ne pas être traduits.</li>
-          <li>Telegram : uniquement tant que Devia est ouvert, avec un seul chat autorisé, et sans cartes interactives.</li>
+          <li>Telegram : seulement tant que Devia est ouvert, avec un seul chat autorisé, et sans revue des changements ni choix de fichiers (bureau uniquement).</li>
           <li>Routines : elles ne s'exécutent que si Devia est ouvert, toujours en mode yolo et sans avis par Telegram.</li>
+          <li>Workers d'autres agents et relecture par deux agents : ils existent, sont désactivés par défaut et seulement testés avec des simulations.</li>
             </ul>
           </div>
           <div class="cap">
@@ -332,8 +359,6 @@
             <ul>
           <li>Créer des commits, faire un push ou ouvrir des pull requests à la main depuis l'interface : seule une routine avec PR facultative le fait, dans le code.</li>
           <li>Utiliser GitHub, GitLab, Linear ou Jira comme source de tâches.</li>
-          <li>Éditeur de fichiers intégré : l’arborescence du projet est en lecture seule et les fichiers s’ouvrent dans votre IDE.</li>
-          <li>Un coordinateur qui lance et supervise plusieurs agents travailleurs. Aujourd’hui, le parallélisme est la vue fractionnée, pilotée par vous.</li>
           <li>Automatisations déclenchées par des événements (webhooks, pull requests).</li>
           <li>Exécuter sur des serveurs distants via SSH, dans le cloud ou sans interface graphique.</li>
           <li>Une application mobile native : le mobile s’utilise via Telegram.</li>
@@ -352,13 +377,18 @@
             <thead><tr><th scope="col">Chemin</th><th scope="col">Contenu</th></tr></thead>
             <tbody>
             <tr><td><code>devia-app.config.json</code></td><td>Configuration : workspace, agent actif, langue… (les secrets, comme le token Telegram, sont stockés chiffrés)</td></tr>
-            <tr><td><code>projects/&lt;clé&gt;/</code></td><td>Données par projet : tableau Kanban (<code>kanban.json</code>), mémoire (<code>memory.json</code>) et historique de chat (<code>session-&lt;id&gt;.json</code>)</td></tr>
+            <tr><td><code>state.json</code></td><td>État de l'app : projets épinglés et agent préféré de chaque projet</td></tr>
+            <tr><td><code>queues.json</code></td><td>File des instructions en attente</td></tr>
+            <tr><td><code>routines.json</code></td><td>Routines planifiées et l'historique de leurs exécutions</td></tr>
+            <tr><td><code>projects/&lt;clé&gt;/</code></td><td>Données par projet : tableau Kanban (<code>kanban.json</code>), mémoire (<code>memory.json</code>), ce que l'agent propose et que vous n'avez pas encore approuvé (<code>memory-pending.json</code>) et l'historique du chat (<code>session-&lt;id&gt;.json</code>)</td></tr>
             <tr><td><code>memory-global.json</code></td><td>Mémoire personnelle</td></tr>
             <tr><td><code>mcp-servers.json</code></td><td>Serveurs MCP configurés</td></tr>
             <tr><td><code>snapshots/</code></td><td>Instantanés de la configuration avant sa modification</td></tr>
             <tr><td><code>worktrees/</code></td><td>Git worktrees des panneaux supplémentaires de la vue fractionnée</td></tr>
             <tr><td><code>attachments/</code></td><td>Fichiers joints dans le compositeur ou via Telegram</td></tr>
             <tr><td><code>outbox-archive/</code></td><td>Fichiers générés par l’agent</td></tr>
+            <tr><td><code>code-graph/</code></td><td>Index du graphe de code de chaque projet</td></tr>
+            <tr><td><code>kits/</code></td><td>Kits de démarrage téléchargés, comme Devia Method</td></tr>
             </tbody>
           </table>
         </div>

@@ -3,6 +3,7 @@
     "brand": "Devia",
     "menuLabel": "打开菜单",
     "langLabel": "语言",
+    "githubLabel": "GitHub 上的 Devia",
     "heroVersionLabel": "最新版本：v",
     "publishedOn": " · 发布于 ",
     "nav": {
@@ -206,7 +207,9 @@
               "使用 Claude Code 时，达到使用限额后 Devia 会自动恢复会话，前提是应用保持打开。",
               "每个会话已用的上下文、费用、token 和压缩次数，均在本地计算。",
               "按项目的指令队列：Agent 工作时可排队输入 prompt，通过拖放重新排序，也可暂停和恢复。",
-              "Claude Code 子 Agent 的调用会嵌套显示在聊天中。"
+              "Claude Code 子 Agent 的调用会嵌套显示在聊天中。",
+              "按项目和按会话选择智能体：会话的优先，其次是项目的，最后是设置中的全局智能体。",
+              "智能体出错时，Devia 会说明发生了什么、原因以及该怎么做，并在聊天中提供操作。已用 Claude Code、Pi 和 OpenCode 验证；其余尚未用真实 CLI 验证。"
             ]
           },
           {
@@ -232,7 +235,9 @@
               "每个项目一个 kanban，包含 spec、任务和依赖关系，Agent 通过 MCP（<code>devia-kanban</code>）读取并更新。其状态保存在仓库之外。",
               "Devia Method：Devia 自有的开发方法（skills 和启动 prompt），提供给所有 Agent，可按项目启用。",
               "适用于任何 Agent 的交互卡片：提问、批准计划、审查变更、确认和选择。仅限桌面端。",
-              "skills 管理器（本地或来自 GitHub）和可复用子 Agent 管理器，Devia 会将它们同步到各个 CLI。"
+              "skills 管理器（本地或来自 GitHub）和可复用子 Agent 管理器，Devia 会将它们同步到各个 CLI。",
+              "关闭任务、批准计划或完成 spec 时，如果上下文已很满，Devia 会建议干净切换：保存检查点，并提供在新会话中继续的选项。",
+              "智能体可以把任务的工作交给另一个已安装的智能体，两个智能体也可以分别审查同一处改动。默认关闭，且只用模拟测试过。"
             ]
           },
           {
@@ -257,6 +262,15 @@
             ]
           },
           {
+            "title": "安全与控制",
+            "items": [
+              "智能体写入记忆的内容会在设置的“记忆”部分等待你的批准：批准、编辑或拒绝。在此之前没有任何智能体会记住它。默认开启，它是过滤器，不是沙箱。",
+              "安装技能或 MCP 服务器之前，Devia 会先扫描并展示发现的问题；严重问题需要你明确确认。它是检测器，不是保证。",
+              "对任何智能体的高风险调用发出警告（递归删除、force-push、硬重置、写入密钥）：Devia 按规则警告或中止运行。它在智能体发出调用之后才介入，因此不是沙箱。",
+              "每次 tool-call 的审计日志，保存在应用的用户数据文件夹中。"
+            ]
+          },
+          {
             "title": "MCP 服务器",
             "items": [
               "Model Context Protocol 服务器管理器，附带初始目录：安装、启用并测试服务器。Devia 会以 9 种 Agent 的原生格式写入配置。",
@@ -268,7 +282,9 @@
             "items": [
               "通过 Telegram 发起任务、切换模式或 Agent、查询状态（分支、已用上下文、费用）并与 Agent 对话。",
               "可向 Agent 发送附件并接收其生成的文件。可选开启桌面对话镜像。",
-              "仅在 Devia 保持打开时可用，且只服务一个已授权的聊天。交互卡片不会在 Telegram 中显示：Agent 会以文字提问。"
+              "问题、确认、智能体分配和计划批准会以按钮形式出现在 Telegram。改动审查和文件选择只在桌面端提供。",
+              "如果 Claude Code 的登录过期，Devia 会在聊天中发给你登录链接，并接收你粘贴回来的验证码。",
+              "仅在 Devia 保持打开时可用，并且只服务一个已授权的聊天。"
             ]
           },
           {
@@ -278,10 +294,10 @@
               "Docker Compose 编排：按项目执行 deploy、down 和查看日志。",
               "支持任意类型的附件（每个文件最大 50 MB），并归档 Agent 生成的文件。",
               "本地语音听写；目前仅支持西班牙语。",
-              "每次 tool-call 的审计日志。",
               "安装版本自动更新（在 Linux 上仅限 AppImage）。",
               "浅色或深色主题，Violet 和 Navy 系列，以及可选的方形边框。",
-              "项目文件浏览器，显示每个文件的 git 状态。"
+              "项目文件资源管理器，显示每个文件的 git 状态；点击即可在内置编辑器中打开文件。",
+              "内置编辑器（CodeMirror 6），无需消耗智能体的 token 就能修改文件：手动保存，文件在磁盘上变化时会提示，仅支持 UTF-8 且不超过 1 MiB，没有自动保存，也不能新建、重命名或删除。"
             ]
           }
         ]
@@ -300,7 +316,10 @@
           "按行的审查评论，并发送给 Agent。",
           "定时例程：在指定时间或按指定频率启动提示词或看板循环。",
           "通过 Telegram 远程控制，并可发送文件。",
-          "终端、Docker Compose 以及在 IDE 中打开项目。"
+          "终端、Docker Compose 以及在 IDE 中打开项目。",
+          "用内置编辑器修改项目文件：手动保存，仅支持 UTF-8 且不超过 1 MiB，没有自动保存，也不能新建、重命名或删除。尚未在打包版本中验证。",
+          "按项目和按会话选择智能体，并解释智能体的错误。",
+          "批准智能体写入的记忆，在安装前扫描技能和 MCP 服务器，并对高风险调用发出警告（检测器，不是沙箱）。"
         ],
         "partial": [
           "导入会话：仅限来自 Claude Code、Codex 和 Grok 的会话。",
@@ -310,14 +329,13 @@
           "自有 Agent：仅限支持 ACP 的 Agent。",
           "语音听写：仅支持西班牙语，其在打包版本中的运行情况有待验证。",
           "界面支持 11 种语言：西班牙语和英语已完整；其余语言中可能存在未翻译的文本。",
-          "Telegram：仅在 Devia 保持打开时可用，只有一个已授权的聊天，且没有交互卡片。",
-          "例程：只在 Devia 打开时运行，始终为 yolo 模式，不通过 Telegram 通知。"
+          "Telegram：仅在 Devia 保持打开时可用，只有一个已授权的聊天，且没有改动审查和文件选择（仅桌面端）。",
+          "例程：只在 Devia 打开时运行，始终为 yolo 模式，不通过 Telegram 通知。",
+          "其他智能体的 worker 和由两个智能体审查：已经存在，默认关闭，且只用模拟测试过。"
         ],
         "missing": [
           "在界面中手动创建提交、推送或打开 pull request：只有带可选 PR 的例程会这样做，且在代码中完成。",
           "将 GitHub、GitLab、Linear 或 Jira 用作任务来源。",
-          "内置文件编辑器：项目树为只读，文件在您的 IDE 中打开。",
-          "能启动并监督多个工作 Agent 的协调者。目前的并行方式是由您主导的分屏视图。",
           "由事件触发的自动化（webhook、pull request）。",
           "通过 SSH、在云端或无图形界面地在远程服务器上运行。",
           "原生移动应用：手机端通过 Telegram 使用。",
@@ -337,8 +355,20 @@
             "content": "配置：工作区、当前 Agent、语言……（机密信息，如 Telegram 令牌，以加密方式保存）"
           },
           {
+            "path": "<code>state.json</code>",
+            "content": "应用状态：固定的项目和每个项目的首选智能体"
+          },
+          {
+            "path": "<code>queues.json</code>",
+            "content": "待处理指令队列"
+          },
+          {
+            "path": "<code>routines.json</code>",
+            "content": "定时例程及其运行历史"
+          },
+          {
             "path": "<code>projects/&lt;键&gt;/</code>",
-            "content": "按项目的数据：kanban 看板（<code>kanban.json</code>）、记忆（<code>memory.json</code>）和聊天历史（<code>session-&lt;id&gt;.json</code>）"
+            "content": "按项目保存的数据：看板（<code>kanban.json</code>）、记忆（<code>memory.json</code>）、智能体提出但你尚未批准的内容（<code>memory-pending.json</code>）以及聊天记录（<code>session-&lt;id&gt;.json</code>）"
           },
           {
             "path": "<code>memory-global.json</code>",
@@ -363,6 +393,14 @@
           {
             "path": "<code>outbox-archive/</code>",
             "content": "Agent 生成的文件"
+          },
+          {
+            "path": "<code>code-graph/</code>",
+            "content": "每个项目的代码图索引"
+          },
+          {
+            "path": "<code>kits/</code>",
+            "content": "已下载的入门套件，例如 Devia Method"
           }
         ],
         "outro": "备份 Devia 只需复制该文件夹。删除它会使应用恢复到初始状态。tool-call 的审计日志单独保存在应用的用户数据文件夹中。"
@@ -426,7 +464,9 @@
       "tema": "深色主题下的应用",
       "rutinas": "项目的例程及其运行历史",
       "rutinasFormulario": "例程表单：动作、时间、智能体和 worktree",
-      "rutinasEjecucion": "后台中一次例程运行的会话"
+      "rutinasEjecucion": "后台中一次例程运行的会话",
+      "editor": "内置编辑器中打开的项目文件与文件资源管理器",
+      "memoria": "设置，记忆：智能体提出、等待你批准的经验"
     }
   },
   "descargas": {
