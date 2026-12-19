@@ -147,17 +147,23 @@ Grotesk, IBM Plex Sans, JetBrains Mono, OFL).
   `HOME=/tmp/devia-demo/home electron --remote-debugging-port=9223 .` desde el
   worktree, con `devia-app.config.json` apuntando `workspaceRoot` al proyecto de
   ejemplo. Las sesiones de chat se guardan en `projects/<clave>/session-<id>.json`.
-  Las capturas de rutinas salen de `~/.devia-app/routines.json` del HOME temporal
+  `editor` (un fichero abierto con el explorador, la barra izquierda oculta para que
+  quepa «Guardar») y `memoria` (Configuración, Memoria, con propuestas sembradas en
+  `projects/<clave>/memory-pending.json`) salen de la misma demo. Las capturas de rutinas salen de `~/.devia-app/routines.json` del HOME temporal
   (rutinas e historial sembrados, esquema en `src/shared/domain/routine.ts` de la app)
   y de una sesión con `routine: {id, name, runId}`; se arranca la demo desde una rama
   de la app que ya incluya el cambio de la barra lateral.
   El hero usa `chat`; las etapas de la home, `agentes`, `grafo`, `kanban`,
   `comentarios`, `rutinas` y `remoto`; `docs/` muestra el resto por grupo de funcionalidades
-  (9 grupos; el de rutinas, índice 4, lleva `rutinas`, `rutinasFormulario` y
-  `rutinasEjecucion`; `GROUP_FIGURES` y `CAPTURES` en `build.mjs`; el pie de cada una, y su `alt`, es
+  (10 grupos; el de rutinas, índice 4, lleva `rutinas`, `rutinasFormulario` y
+  `rutinasEjecucion`; «Seguridad y control», índice 6, `memoria`; `editor` va en
+  «Terminal, voz y más»; `GROUP_FIGURES` y `CAPTURES` en `build.mjs`; el pie de cada una, y su `alt`, es
   `docs.figures.*` en los JSON). Las capturas están en español en todos los
   idiomas. **Antes de publicar una captura nueva, revisa que no muestre datos
   privados** (ids de chat, rutas, nombres de proyectos o tareas internas).
+- La cabecera lleva, tras el selector de idioma, un enlace con el icono de GitHub al
+  repositorio de la app (`GITHUB_URL` y `GITHUB_MARK` en `build.mjs`; su texto
+  accesible es `common.githubLabel`, presente en los 11 idiomas).
 - La versión publicada se muestra en el cierre de la home (`#home-version`) y en
   descargas; `main.js` resalta la descarga de la plataforma del visitante.
 

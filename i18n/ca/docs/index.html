@@ -53,6 +53,7 @@
           <option value="../../../i18n/ar/docs/" data-lang="ar">العربية</option>
           </select>
         </label>
+        <a class="github-link" href="https://github.com/dherrero/devia-app" target="_blank" rel="noopener" aria-label="Devia a GitHub" title="Devia a GitHub"><svg viewBox="0 0 16 16" width="22" height="22" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
         <a href="../../../i18n/ca/descargas/" class="key key-sm key-primary">Descarregar</a>
       </div>
     </nav>
@@ -149,6 +150,8 @@
           <li>Context usat, cost, tokens i compactacions de cada sessió, calculats en local.</li>
           <li>Cua d'instruccions per projecte: encua prompts mentre l'agent treballa, reordena'ls amb arrossegar i soltar, pausa i reprén.</li>
           <li>Les crides dels sub-agents de Claude Code apareixen aniuades en el xat.</li>
+          <li>Agent per projecte i per sessió: mana el de la sessió, després el del projecte i finalment el global de Configuració.</li>
+          <li>Quan un agent falla, Devia explica què ha passat, per què i què fer, amb accions al xat. Contrastat amb Claude Code, Pi i OpenCode; amb la resta, sense verificar amb el CLI real.</li>
         </ul>
         <figure class="doc-figure">
           <img src="../../../assets/img/captures/agentes.webp" alt="CLI d'agents detectats i la configuració de cadascun" width="2880" height="1800" loading="lazy" decoding="async">
@@ -188,6 +191,8 @@
           <li>Devia Method: un mètode de desenvolupament propi (skills i prompt d'arrancada) que Devia lliura a tots els agents, activable per projecte.</li>
           <li>Targetes interactives per a qualsevol agent: preguntes, aprovació de plans, revisió de canvis, confirmacions i selecció. Només en escriptori.</li>
           <li>Gestor de skills, locals o des de GitHub, i de sub-agents reutilitzables que Devia sincronitza amb cada CLI.</li>
+          <li>En tancar una tasca, aprovar un pla o acabar un spec, Devia suggereix un tall net si el context està ple: guarda un punt de control i ofereix continuar en una sessió nova.</li>
+          <li>Un agent pot encarregar el treball d'una tasca a un altre agent instal·lat, i dos agents poden revisar el mateix canvi per separat. Està desactivat per defecte i només s'ha provat amb simulacions.</li>
         </ul>
         <figure class="doc-figure">
           <img src="../../../assets/img/captures/kanban.webp" alt="Kanban del projecte amb specs i tasques" width="2880" height="1800" loading="lazy" decoding="async">
@@ -249,6 +254,18 @@
           <figcaption>Selector de branques des del peu de la finestra</figcaption>
         </figure>
 
+        <h3>Seguretat i control</h3>
+        <ul>
+          <li>El que un agent guarda a la memòria espera la teua aprovació a Configuració, secció Memòria: aprova-ho, edita-ho o rebutja-ho. Fins llavors cap agent ho recorda. Ve activat per defecte i és un filtre, no un sandbox.</li>
+          <li>Abans d'instal·lar una skill o un servidor MCP, Devia l'analitza i t'ensenya el que troba; les troballes greus exigeixen que les confirmes de manera explícita. És un detector, no una garantia.</li>
+          <li>Avisos sobre crides de risc de qualsevol agent (esborrats recursius, force-push, reset dur, escriptura de secrets): Devia avisa o talla l'execució segons la regla. Actua després de la crida de l'agent, així que no és un sandbox.</li>
+          <li>Registre d'auditoria de cada tool-call, guardat a la carpeta de dades d'usuari de l'aplicació.</li>
+        </ul>
+        <figure class="doc-figure">
+          <img src="../../../assets/img/captures/memoria.webp" alt="Configuració, Memòria: lliçons que proposa l'agent a l'espera de la teua aprovació" width="2880" height="1800" loading="lazy" decoding="async">
+          <figcaption>Configuració, Memòria: lliçons que proposa l'agent a l'espera de la teua aprovació</figcaption>
+        </figure>
+
         <h3>Servidors MCP</h3>
         <ul>
           <li>Gestor de servidors Model Context Protocol amb un catàleg inicial: instal·la, activa i prova servidors. Devia escriu la configuració en el format natiu de 9 agents.</li>
@@ -263,7 +280,9 @@
         <ul>
           <li>Llança execucions, canvia de mode o d'agent, consulta l'estat (branca, context usat, cost) i conversa amb l'agent des de Telegram.</li>
           <li>Enviament d'adjunts a l'agent i recepció dels fitxers que genera. Mirall opcional de la conversa d'escriptori.</li>
-          <li>Només funciona mentre Devia està obert i atén un únic xat autoritzat. Les targetes interactives no es mostren en Telegram: l'agent pregunta en text.</li>
+          <li>Les preguntes, les confirmacions, l'assignació d'agents i l'aprovació de plans arriben a Telegram com a botons. La revisió de canvis i la selecció de fitxers només existeixen a l'escriptori.</li>
+          <li>Si el login de Claude Code caduca, Devia t'envia l'enllaç d'accés pel xat i rep el codi que li apegues.</li>
+          <li>Només funciona mentre Devia està obert i atén un únic xat autoritzat.</li>
         </ul>
         <figure class="doc-figure">
           <img src="../../../assets/img/captures/remoto.webp" alt="Control remot per Telegram en Configuració" width="2880" height="1800" loading="lazy" decoding="async">
@@ -276,14 +295,18 @@
           <li>Orquestració de Docker Compose: deploy, down i logs per projecte.</li>
           <li>Adjunts de qualsevol tipus (fins a 50 MB per fitxer) i arxiu dels fitxers que genera l'agent.</li>
           <li>Dictat per veu local; hui només en espanyol.</li>
-          <li>Registre d'auditoria de cada tool-call.</li>
           <li>Actualització automàtica de les instal·lacions (en Linux, només amb AppImage).</li>
           <li>Tema clar o fosc, famílies Violet i Navy i vores quadrades opcionals.</li>
-          <li>Explorador de fitxers del projecte amb l'estat de git de cada fitxer.</li>
+          <li>Explorador de fitxers del projecte amb l'estat de git de cada fitxer; un clic obri el fitxer a l'editor integrat.</li>
+          <li>Editor integrat (CodeMirror 6) per tocar un fitxer sense gastar tokens de l'agent: guardat manual, avís si el fitxer ha canviat al disc, només UTF-8 fins a 1 MiB i sense autoguardat ni crear, canviar de nom o esborrar.</li>
         </ul>
         <figure class="doc-figure">
           <img src="../../../assets/img/captures/arbol.webp" alt="Explorador de fitxers del projecte amb l'estat de git" width="2880" height="1800" loading="lazy" decoding="async">
           <figcaption>Explorador de fitxers del projecte amb l'estat de git</figcaption>
+        </figure>
+        <figure class="doc-figure">
+          <img src="../../../assets/img/captures/editor.webp" alt="Editor integrat amb un fitxer del projecte obert i l'explorador de fitxers" width="2880" height="1800" loading="lazy" decoding="async">
+          <figcaption>Editor integrat amb un fitxer del projecte obert i l'explorador de fitxers</figcaption>
         </figure>
         <figure class="doc-figure">
           <img src="../../../assets/img/captures/apariencia.webp" alt="Temes: Violet i Navy, clar i fosc" width="2880" height="1800" loading="lazy" decoding="async">
@@ -311,6 +334,9 @@
           <li>Rutines programades: llançar prompts o cicles de kanban a una hora o amb una freqüència.</li>
           <li>Control remot per Telegram, amb enviament de fitxers.</li>
           <li>Terminal, Docker Compose i obertura en IDEs.</li>
+          <li>Editar fitxers del projecte amb l'editor integrat: guardat manual, només UTF-8 fins a 1 MiB, sense autoguardat ni crear, canviar de nom o esborrar. Encara sense verificar a la versió empaquetada.</li>
+          <li>Triar l'agent per projecte i per sessió, i explicar els errors dels agents.</li>
+          <li>Aprovar la memòria que guarda l'agent, analitzar skills i servidors MCP abans d'instal·lar-los i avisar de crides de risc (detectors, no un sandbox).</li>
             </ul>
           </div>
           <div class="cap">
@@ -323,8 +349,9 @@
           <li>Agents propis: només els que parlen ACP.</li>
           <li>Dictat per veu: només en espanyol, i el seu funcionament en la versió empaquetada està pendent de verificar.</li>
           <li>Interfície en 11 idiomes: espanyol i anglés estan complets; en la resta pot haver-hi textos sense traduir.</li>
-          <li>Telegram: només mentre Devia està obert, amb un únic xat autoritzat, i sense targetes interactives.</li>
+          <li>Telegram: només mentre Devia està obert, amb un únic xat autoritzat, i sense revisió de canvis ni selecció de fitxers (només a l'escriptori).</li>
           <li>Rutines: només s'executen amb Devia obert, sempre en mode yolo i sense avisos per Telegram.</li>
+          <li>Workers d'altres agents i revisió per dos agents: existeixen, estan desactivats per defecte i només s'han provat amb simulacions.</li>
             </ul>
           </div>
           <div class="cap">
@@ -332,8 +359,6 @@
             <ul>
           <li>Crear commits, fer push o obrir pull requests a mà des de la interfície: només una rutina amb PR opcional ho fa, en codi.</li>
           <li>Usar GitHub, GitLab, Linear o Jira com a font de tasques.</li>
-          <li>Editor de fitxers integrat: l'arbre del projecte és de només lectura i els fitxers s'obrin en el teu IDE.</li>
-          <li>Un coordinador que llance i supervise diversos agents treballadors. Hui el paral·lelisme és la vista dividida, dirigida per tu.</li>
           <li>Automatitzacions disparades per esdeveniments (webhooks, pull requests).</li>
           <li>Executar en servidors remots per SSH, en el núvol o sense interfície gràfica.</li>
           <li>Una app mòbil nativa: el mòbil s'usa a través de Telegram.</li>
@@ -352,13 +377,18 @@
             <thead><tr><th scope="col">Ruta</th><th scope="col">Contingut</th></tr></thead>
             <tbody>
             <tr><td><code>devia-app.config.json</code></td><td>Configuració: workspace, agent actiu, idioma… (els secrets, com el token de Telegram, es guarden xifrats)</td></tr>
-            <tr><td><code>projects/&lt;clau&gt;/</code></td><td>Dades per projecte: tauler Kanban (<code>kanban.json</code>), memòria (<code>memory.json</code>) i l'historial de xat (<code>session-&lt;id&gt;.json</code>)</td></tr>
+            <tr><td><code>state.json</code></td><td>Estat de l'app: projectes fixats i agent preferit de cada projecte</td></tr>
+            <tr><td><code>queues.json</code></td><td>Cua d'instruccions pendents</td></tr>
+            <tr><td><code>routines.json</code></td><td>Rutines programades i el seu historial d'execucions</td></tr>
+            <tr><td><code>projects/&lt;clau&gt;/</code></td><td>Dades per projecte: tauler Kanban (<code>kanban.json</code>), memòria (<code>memory.json</code>), el que l'agent proposa i encara no has aprovat (<code>memory-pending.json</code>) i l'historial de xat (<code>session-&lt;id&gt;.json</code>)</td></tr>
             <tr><td><code>memory-global.json</code></td><td>Memòria personal</td></tr>
             <tr><td><code>mcp-servers.json</code></td><td>Servidors MCP configurats</td></tr>
             <tr><td><code>snapshots/</code></td><td>Instantànies de la configuració abans de modificar-la</td></tr>
             <tr><td><code>worktrees/</code></td><td>Git worktrees dels panells addicionals de la vista dividida</td></tr>
             <tr><td><code>attachments/</code></td><td>Fitxers adjuntats en el compositor o per Telegram</td></tr>
             <tr><td><code>outbox-archive/</code></td><td>Fitxers generats per l'agent</td></tr>
+            <tr><td><code>code-graph/</code></td><td>Índexs del graf de codi de cada projecte</td></tr>
+            <tr><td><code>kits/</code></td><td>Kits inicials descarregats, com Devia Method</td></tr>
             </tbody>
           </table>
         </div>
