@@ -52,6 +52,11 @@
         "body": "Repository status, inline diffs, and a branch switcher. Comment on diff lines and send them to the agent as a review. Up to four agents in parallel, each isolated in its own git worktree."
       },
       {
+        "id": "rutinas",
+        "title": "Scheduled routines",
+        "body": "Schedule AI work that Devia launches by itself: once, daily, weekly, every N hours or with cron. A free prompt or the cycle of a reusable kanban, in its own worktree and with an optional PR, while Devia is open."
+      },
+      {
         "id": "remoto",
         "title": "Remote and platform",
         "body": "Direct your agents from Telegram, with file delivery, while Devia is open. Integrated terminal, Docker Compose, and opening in your IDE, on Windows, macOS, and Linux."
@@ -231,6 +236,16 @@
             ]
           },
           {
+            "title": "Scheduled routines",
+            "items": [
+              "Schedule a routine so Devia launches an agent while you are away: once, daily, weekly, every N hours or with a cron expression, in your local time.",
+              "The action is a free prompt or the cycle of a kanban spec: each run moves the board forward and, when a recurring routine finishes, Devia puts the tasks back in the backlog for the next round.",
+              "Each run is a background session with its own history (the last 50) that never competes with yours. You can pause a routine or run it right away.",
+              "Optionally it runs in its own git worktree and, when the work completes, Devia commits and pushes, opens the pull request with <code>gh</code> and cleans up the worktree.",
+              "It always runs in yolo mode, without asking for permissions, and only while Devia is open. It does not notify through Telegram."
+            ]
+          },
+          {
             "title": "Git and review",
             "items": [
               "Live repository status in the footer (branch, uncommitted changes, commits behind) and a branch switcher with search; pull is always fast-forward.",
@@ -238,7 +253,7 @@
               "Click any line of the diff to write a comment; you can leave several, edit them, or delete them.",
               "Send for review turns the comments into a <code>revisa:</code> prompt (file, line, and comment) that stays in the composer for you to send to the agent.",
               "Snapshots with restore of your MCP, skills, and sub-agents configuration before it is modified.",
-              "Commits, pushes, and pull requests are made by the agent with its own tools: Devia does not create them itself."
+              "Commits, pushes, and pull requests are made by the agent with its own tools. Devia only makes them itself at the end of a routine with the optional PR."
             ]
           },
           {
@@ -283,6 +298,7 @@
           "MCP, skills, and sub-agents managers.",
           "Interactive cards to ask questions, approve plans, and review changes.",
           "Per-line review comments sent to the agent.",
+          "Scheduled routines: launch prompts or kanban cycles at a time or on a frequency.",
           "Remote control over Telegram, with file delivery.",
           "Terminal, Docker Compose, and opening in IDEs."
         ],
@@ -294,14 +310,15 @@
           "Your own agents: only those that speak ACP.",
           "Voice dictation: Spanish only, and how it behaves in the packaged build is still to be verified.",
           "Interface in 11 languages: Spanish and English are complete; the rest may show untranslated text.",
-          "Telegram: only while Devia is open, with a single authorized chat, and without interactive cards."
+          "Telegram: only while Devia is open, with a single authorized chat, and without interactive cards.",
+          "Routines: they only run while Devia is open, always in yolo mode and without Telegram notices."
         ],
         "missing": [
-          "Creating commits, pushing, or opening pull requests from the interface.",
+          "Creating commits, pushing, or opening pull requests by hand from the interface: only a routine with the optional PR does it, in code.",
           "Using GitHub, GitLab, Linear, or Jira as a task source.",
           "A built-in file editor: the project tree is read-only and files open in your IDE.",
           "A coordinator that launches and supervises several worker agents. Today parallelism is the split view, driven by you.",
-          "Scheduled or event-triggered automations.",
+          "Event-triggered automations (webhooks, pull requests).",
           "Running on remote servers over SSH, in the cloud, or headless.",
           "A native mobile app: the phone is used through Telegram.",
           "A plugin system for third-party panels or themes.",
@@ -406,7 +423,10 @@
       "remoto": "Remote control over Telegram in Settings",
       "arbol": "Project file explorer with git status",
       "apariencia": "Themes: Violet and Navy, light and dark",
-      "tema": "The app in dark theme"
+      "tema": "The app in dark theme",
+      "rutinas": "Project routines with their run history",
+      "rutinasFormulario": "A routine form: action, schedule, agent and worktree",
+      "rutinasEjecucion": "The session of a routine run, in the background"
     }
   },
   "descargas": {

@@ -202,6 +202,27 @@
           <figcaption>Tools Devia offers to the agent</figcaption>
         </figure>
 
+        <h3>Scheduled routines</h3>
+        <ul>
+          <li>Schedule a routine so Devia launches an agent while you are away: once, daily, weekly, every N hours or with a cron expression, in your local time.</li>
+          <li>The action is a free prompt or the cycle of a kanban spec: each run moves the board forward and, when a recurring routine finishes, Devia puts the tasks back in the backlog for the next round.</li>
+          <li>Each run is a background session with its own history (the last 50) that never competes with yours. You can pause a routine or run it right away.</li>
+          <li>Optionally it runs in its own git worktree and, when the work completes, Devia commits and pushes, opens the pull request with <code>gh</code> and cleans up the worktree.</li>
+          <li>It always runs in yolo mode, without asking for permissions, and only while Devia is open. It does not notify through Telegram.</li>
+        </ul>
+        <figure class="doc-figure">
+          <img src="../../../assets/img/captures/rutinas.webp" alt="Project routines with their run history" width="2880" height="1800" loading="lazy" decoding="async">
+          <figcaption>Project routines with their run history</figcaption>
+        </figure>
+        <figure class="doc-figure">
+          <img src="../../../assets/img/captures/rutinas-formulario.webp" alt="A routine form: action, schedule, agent and worktree" width="2880" height="1800" loading="lazy" decoding="async">
+          <figcaption>A routine form: action, schedule, agent and worktree</figcaption>
+        </figure>
+        <figure class="doc-figure">
+          <img src="../../../assets/img/captures/rutinas-ejecucion.webp" alt="The session of a routine run, in the background" width="2880" height="1800" loading="lazy" decoding="async">
+          <figcaption>The session of a routine run, in the background</figcaption>
+        </figure>
+
         <h3>Git and review</h3>
         <ul>
           <li>Live repository status in the footer (branch, uncommitted changes, commits behind) and a branch switcher with search; pull is always fast-forward.</li>
@@ -209,7 +230,7 @@
           <li>Click any line of the diff to write a comment; you can leave several, edit them, or delete them.</li>
           <li>Send for review turns the comments into a <code>revisa:</code> prompt (file, line, and comment) that stays in the composer for you to send to the agent.</li>
           <li>Snapshots with restore of your MCP, skills, and sub-agents configuration before it is modified.</li>
-          <li>Commits, pushes, and pull requests are made by the agent with its own tools: Devia does not create them itself.</li>
+          <li>Commits, pushes, and pull requests are made by the agent with its own tools. Devia only makes them itself at the end of a routine with the optional PR.</li>
         </ul>
         <figure class="doc-figure">
           <img src="../../../assets/img/captures/cambios.webp" alt="Project changes with the inline diff" width="2880" height="1800" loading="lazy" decoding="async">
@@ -287,6 +308,7 @@
           <li>MCP, skills, and sub-agents managers.</li>
           <li>Interactive cards to ask questions, approve plans, and review changes.</li>
           <li>Per-line review comments sent to the agent.</li>
+          <li>Scheduled routines: launch prompts or kanban cycles at a time or on a frequency.</li>
           <li>Remote control over Telegram, with file delivery.</li>
           <li>Terminal, Docker Compose, and opening in IDEs.</li>
             </ul>
@@ -302,16 +324,17 @@
           <li>Voice dictation: Spanish only, and how it behaves in the packaged build is still to be verified.</li>
           <li>Interface in 11 languages: Spanish and English are complete; the rest may show untranslated text.</li>
           <li>Telegram: only while Devia is open, with a single authorized chat, and without interactive cards.</li>
+          <li>Routines: they only run while Devia is open, always in yolo mode and without Telegram notices.</li>
             </ul>
           </div>
           <div class="cap">
             <h3>What it does not do yet</h3>
             <ul>
-          <li>Creating commits, pushing, or opening pull requests from the interface.</li>
+          <li>Creating commits, pushing, or opening pull requests by hand from the interface: only a routine with the optional PR does it, in code.</li>
           <li>Using GitHub, GitLab, Linear, or Jira as a task source.</li>
           <li>A built-in file editor: the project tree is read-only and files open in your IDE.</li>
           <li>A coordinator that launches and supervises several worker agents. Today parallelism is the split view, driven by you.</li>
-          <li>Scheduled or event-triggered automations.</li>
+          <li>Event-triggered automations (webhooks, pull requests).</li>
           <li>Running on remote servers over SSH, in the cloud, or headless.</li>
           <li>A native mobile app: the phone is used through Telegram.</li>
           <li>A plugin system for third-party panels or themes.</li>

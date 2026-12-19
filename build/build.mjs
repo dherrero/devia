@@ -222,6 +222,9 @@ const CAPTURES = {
   ramas: demo('ramas'),
   mcp: demo('mcp'),
   remoto: demo('remoto'),
+  rutinas: demo('rutinas'),
+  rutinasFormulario: demo('rutinas-formulario'),
+  rutinasEjecucion: demo('rutinas-ejecucion'),
   arbol: demo('arbol'),
   apariencia: demo('apariencia'),
   tema: demo('tema'),
@@ -234,7 +237,7 @@ function captureImg(ctx, key, alt, { eager = false } = {}) {
 }
 
 /** The capture shown as the object of each home stage (id of the stage -> key). */
-const STAGE_CAPTURE = { agentes: 'agentes', contexto: 'grafo', metodo: 'kanban', git: 'comentarios', remoto: 'remoto' };
+const STAGE_CAPTURE = { agentes: 'agentes', contexto: 'grafo', metodo: 'kanban', git: 'comentarios', rutinas: 'rutinas', remoto: 'remoto' };
 function stageObject(ctx, t, id) {
   const key = STAGE_CAPTURE[id];
   return key ? `<figure class="capture">${captureImg(ctx, key, t.docs.figures[key])}</figure>` : '';
@@ -330,7 +333,7 @@ function renderDocs(t, ctx) {
     .join('\n');
 
   // Captures shown after a feature group (index in `groups`).
-  const GROUP_FIGURES = { 0: ['agentes', 'chat'], 1: ['dividida'], 2: ['grafo'], 3: ['kanban', 'metodologia', 'herramientas'], 4: ['cambios', 'comentarios', 'revisa', 'ramas'], 5: ['mcp'], 6: ['remoto'], 7: ['arbol', 'apariencia', 'tema'] };
+  const GROUP_FIGURES = { 0: ['agentes', 'chat'], 1: ['dividida'], 2: ['grafo'], 3: ['kanban', 'metodologia', 'herramientas'], 4: ['rutinas', 'rutinasFormulario', 'rutinasEjecucion'], 5: ['cambios', 'comentarios', 'revisa', 'ramas'], 6: ['mcp'], 7: ['remoto'], 8: ['arbol', 'apariencia', 'tema'] };
   const figure = (key) => `        <figure class="doc-figure">
           ${captureImg(ctx, key, d.figures[key])}
           <figcaption>${text(d.figures[key])}</figcaption>

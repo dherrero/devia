@@ -112,13 +112,14 @@ es `docs/capabilities.md` y `docs/features/*.md` del repo `dherrero/devia-app`:
 nada que esa matriz marque como `not implemented` va en la portada, y lo
 `partial` lleva su matiz (importar sesiones solo de Claude Code, Codex y Grok;
 reanudar tras un límite de uso solo con Claude Code; Telegram solo con Devia
-abierto; dictado solo en español; idiomas de la app completos solo en es y en).
+abierto; las rutinas programadas solo con Devia abierto, siempre en yolo y sin
+aviso por Telegram; dictado solo en español; idiomas de la app completos solo en es y en).
 `docs.sections.capacidades` resume lo que hace, lo que hace en parte y lo que no
 hace todavía: revísalo cada vez que cambie la matriz.
 
 Esquema de `home` en los JSON: `hero` (title, lead, cta, ctaSecondary, mediaAlt),
-`sections[]` (5 etapas: id, title, body; los ids `agentes`, `contexto`, `metodo`,
-`git` y `remoto` tienen un objeto fijo en `build.mjs`, `STAGE_OBJECTS`),
+`sections[]` (6 etapas: id, title, body; los ids `agentes`, `contexto`, `metodo`,
+`git`, `rutinas` y `remoto` tienen una captura fija en `build.mjs`, `STAGE_CAPTURE`),
 `local` (title + 3 `items`) y `download`. Los textos largos van a `docs`.
 
 ## Diseño (Hallmark)
@@ -146,9 +147,14 @@ Grotesk, IBM Plex Sans, JetBrains Mono, OFL).
   `HOME=/tmp/devia-demo/home electron --remote-debugging-port=9223 .` desde el
   worktree, con `devia-app.config.json` apuntando `workspaceRoot` al proyecto de
   ejemplo. Las sesiones de chat se guardan en `projects/<clave>/session-<id>.json`.
+  Las capturas de rutinas salen de `~/.devia-app/routines.json` del HOME temporal
+  (rutinas e historial sembrados, esquema en `src/shared/domain/routine.ts` de la app)
+  y de una sesión con `routine: {id, name, runId}`; se arranca la demo desde una rama
+  de la app que ya incluya el cambio de la barra lateral.
   El hero usa `chat`; las etapas de la home, `agentes`, `grafo`, `kanban`,
-  `comentarios` y `remoto`; `docs/` muestra el resto por grupo de funcionalidades
-  (`GROUP_FIGURES` y `CAPTURES` en `build.mjs`; el pie de cada una, y su `alt`, es
+  `comentarios`, `rutinas` y `remoto`; `docs/` muestra el resto por grupo de funcionalidades
+  (9 grupos; el de rutinas, índice 4, lleva `rutinas`, `rutinasFormulario` y
+  `rutinasEjecucion`; `GROUP_FIGURES` y `CAPTURES` en `build.mjs`; el pie de cada una, y su `alt`, es
   `docs.figures.*` en los JSON). Las capturas están en español en todos los
   idiomas. **Antes de publicar una captura nueva, revisa que no muestre datos
   privados** (ids de chat, rutas, nombres de proyectos o tareas internas).

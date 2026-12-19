@@ -202,6 +202,27 @@
           <figcaption>Devia द्वारा agent को दिए जाने वाले tools</figcaption>
         </figure>
 
+        <h3>निर्धारित रूटीन</h3>
+        <ul>
+          <li>एक रूटीन शेड्यूल करें ताकि आपके सामने न होने पर भी Devia एजेंट चला दे: एक बार, रोज़, हर हफ़्ते, हर N घंटे या cron एक्सप्रेशन से, आपके स्थानीय समय में।</li>
+          <li>कार्रवाई एक खुला प्रॉम्प्ट या कानबन spec का चक्र है: हर रन बोर्ड के कार्यों को आगे बढ़ाता है और दोहराए जाने वाले रूटीन के अंत में Devia उन्हें अगले चक्र के लिए बैकलॉग में लौटा देता है।</li>
+          <li>हर रन एक बैकग्राउंड सेशन है, जिसका अपना इतिहास (पिछले 50) होता है और जो आपके सेशन से नहीं टकराता। आप रूटीन को रोक सकते हैं या तुरंत चला सकते हैं।</li>
+          <li>वैकल्पिक रूप से यह अपने git worktree में चलता है और काम पूरा होने पर Devia कमिट और push करता है, <code>gh</code> से pull request खोलता है और worktree साफ़ कर देता है।</li>
+          <li>यह हमेशा yolo मोड में, अनुमतियाँ माँगे बिना चलता है, और केवल तब तक जब तक Devia खुला है। यह Telegram पर सूचना नहीं देता।</li>
+        </ul>
+        <figure class="doc-figure">
+          <img src="../../../assets/img/captures/rutinas.webp" alt="प्रोजेक्ट के रूटीन और उनके रन का इतिहास" width="2880" height="1800" loading="lazy" decoding="async">
+          <figcaption>प्रोजेक्ट के रूटीन और उनके रन का इतिहास</figcaption>
+        </figure>
+        <figure class="doc-figure">
+          <img src="../../../assets/img/captures/rutinas-formulario.webp" alt="एक रूटीन का फ़ॉर्म: कार्रवाई, समय, एजेंट और worktree" width="2880" height="1800" loading="lazy" decoding="async">
+          <figcaption>एक रूटीन का फ़ॉर्म: कार्रवाई, समय, एजेंट और worktree</figcaption>
+        </figure>
+        <figure class="doc-figure">
+          <img src="../../../assets/img/captures/rutinas-ejecucion.webp" alt="बैकग्राउंड में एक रूटीन रन का सेशन" width="2880" height="1800" loading="lazy" decoding="async">
+          <figcaption>बैकग्राउंड में एक रूटीन रन का सेशन</figcaption>
+        </figure>
+
         <h3>Git और समीक्षा</h3>
         <ul>
           <li>footer में रिपॉज़िटरी की live स्थिति (branch, बिना commit किए बदलाव, पीछे चल रहे commits) और खोज के साथ branch चयनकर्ता; pull हमेशा fast-forward होता है।</li>
@@ -209,7 +230,7 @@
           <li>diff की किसी भी पंक्ति पर क्लिक करके टिप्पणी लिखें; आप कई टिप्पणियाँ छोड़ सकते हैं, उन्हें संपादित या हटा सकते हैं।</li>
           <li>समीक्षा के लिए भेजें टिप्पणियों को <code>revisa:</code> prompt (फ़ाइल, पंक्ति और टिप्पणी) में बदल देता है, जो composer में रहता है ताकि आप उसे agent को भेज सकें।</li>
           <li>MCP, skills और sub-agents के कॉन्फ़िगरेशन को बदलने से पहले उसके snapshots, restore की सुविधा के साथ।</li>
-          <li>commits, push और pull requests agent अपने औज़ारों से करता है: Devia उन्हें खुद नहीं बनाता।</li>
+          <li>कमिट, push और pull request एजेंट अपने औज़ारों से करता है। Devia उन्हें खुद केवल वैकल्पिक PR वाले रूटीन के अंत में करता है।</li>
         </ul>
         <figure class="doc-figure">
           <img src="../../../assets/img/captures/cambios.webp" alt="inline diff के साथ प्रोजेक्ट के बदलाव" width="2880" height="1800" loading="lazy" decoding="async">
@@ -287,6 +308,7 @@
           <li>MCP, skills और sub-agents के प्रबंधक।</li>
           <li>सवाल पूछने, plans मंज़ूर करने और बदलाव जाँचने के लिए इंटरैक्टिव कार्ड।</li>
           <li>agent को भेजी गई पंक्ति-वार समीक्षा टिप्पणियाँ।</li>
+          <li>निर्धारित रूटीन: किसी समय या आवृत्ति पर प्रॉम्प्ट या कानबन चक्र चलाना।</li>
           <li>Telegram से रिमोट कंट्रोल, फ़ाइलें भेजने के साथ।</li>
           <li>Terminal, Docker Compose और IDEs में खोलना।</li>
             </ul>
@@ -302,16 +324,17 @@
           <li>Voice dictation: केवल स्पेनिश में, और पैकेज्ड संस्करण में उसका काम करना अभी सत्यापित होना बाकी है।</li>
           <li>11 भाषाओं में इंटरफ़ेस: स्पेनिश और अंग्रेज़ी पूर्ण हैं; बाकी में कुछ टेक्स्ट अनुवादित न हों।</li>
           <li>Telegram: केवल जब Devia खुला हो, एक ही अधिकृत चैट के साथ, और इंटरैक्टिव कार्ड के बिना।</li>
+          <li>रूटीन: केवल Devia खुला होने पर चलते हैं, हमेशा yolo मोड में और Telegram सूचना के बिना।</li>
             </ul>
           </div>
           <div class="cap">
             <h3>जो यह अभी नहीं करता</h3>
             <ul>
-          <li>इंटरफ़ेस से commits बनाना, push करना या pull requests खोलना।</li>
+          <li>इंटरफ़ेस से हाथ से कमिट बनाना, push करना या pull request खोलना: यह केवल वैकल्पिक PR वाला रूटीन करता है, कोड में।</li>
           <li>GitHub, GitLab, Linear या Jira को tasks के स्रोत के रूप में इस्तेमाल करना।</li>
           <li>इंटीग्रेटेड फ़ाइल editor: प्रोजेक्ट ट्री केवल पढ़ने के लिए है और फ़ाइलें आपके IDE में खुलती हैं।</li>
           <li>एक coordinator जो कई worker agents को शुरू करे और उनकी निगरानी करे। आज समानांतरता split view है, जिसे आप खुद चलाते हैं।</li>
-          <li>समय-निर्धारित या events से शुरू होने वाले automations।</li>
+          <li>घटनाओं से शुरू होने वाले ऑटोमेशन (webhook, pull request)।</li>
           <li>SSH से, क्लाउड में या बिना ग्राफ़िकल इंटरफ़ेस के remote servers पर चलाना।</li>
           <li>एक native मोबाइल ऐप: मोबाइल का उपयोग Telegram के ज़रिए होता है।</li>
           <li>तीसरे पक्ष के panels या themes के लिए plugins की प्रणाली।</li>
