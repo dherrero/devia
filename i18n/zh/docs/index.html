@@ -202,6 +202,27 @@
           <figcaption>Devia 提供给 Agent 的工具</figcaption>
         </figure>
 
+        <h3>定时例程</h3>
+        <ul>
+          <li>安排一个例程，Devia 会在你不在场时启动智能体：一次、每天、每周、每 N 小时，或使用 cron 表达式，按你的本地时间。</li>
+          <li>动作可以是自由提示词，也可以是看板 spec 的循环：每次运行推进看板上的任务，周期性例程结束后，Devia 会把任务放回待办池，等待下一轮。</li>
+          <li>每次运行都是一个后台会话，有自己的历史记录（最近 50 次），不会与你的会话争用。你可以暂停例程，也可以立即运行。</li>
+          <li>可选在独立的 git worktree 中运行，工作完成后，Devia 会提交并推送，用 <code>gh</code> 打开 pull request，并清理 worktree。</li>
+          <li>始终以 yolo 模式运行，不会请求权限，并且只在 Devia 保持打开时运行。不会通过 Telegram 通知。</li>
+        </ul>
+        <figure class="doc-figure">
+          <img src="../../../assets/img/captures/rutinas.webp" alt="项目的例程及其运行历史" width="2880" height="1800" loading="lazy" decoding="async">
+          <figcaption>项目的例程及其运行历史</figcaption>
+        </figure>
+        <figure class="doc-figure">
+          <img src="../../../assets/img/captures/rutinas-formulario.webp" alt="例程表单：动作、时间、智能体和 worktree" width="2880" height="1800" loading="lazy" decoding="async">
+          <figcaption>例程表单：动作、时间、智能体和 worktree</figcaption>
+        </figure>
+        <figure class="doc-figure">
+          <img src="../../../assets/img/captures/rutinas-ejecucion.webp" alt="后台中一次例程运行的会话" width="2880" height="1800" loading="lazy" decoding="async">
+          <figcaption>后台中一次例程运行的会话</figcaption>
+        </figure>
+
         <h3>Git 与审查</h3>
         <ul>
           <li>页脚实时显示仓库状态（分支、未提交的更改、落后的提交），并提供可搜索的分支选择器；pull 始终是 fast-forward。</li>
@@ -209,7 +230,7 @@
           <li>点击差异中的任意一行即可写评论；可以留下多条，也可以编辑或删除。</li>
           <li>“发送审查”会把这些评论转换为 <code>revisa:</code> 提示（文件、行和评论），并保留在输入框中，供你发送给 Agent。</li>
           <li>在修改 MCP、skills 和子 Agent 配置之前创建快照，并支持恢复。</li>
-          <li>commit、push 和 pull request 由 Agent 使用其自身工具完成：Devia 本身不会创建它们。</li>
+          <li>提交、推送和 pull request 由智能体用它自己的工具完成。只有在带可选 PR 的例程结束时，Devia 才会自己完成这些操作。</li>
         </ul>
         <figure class="doc-figure">
           <img src="../../../assets/img/captures/cambios.webp" alt="项目更改及其行内差异" width="2880" height="1800" loading="lazy" decoding="async">
@@ -287,6 +308,7 @@
           <li>MCP、skills 和子 Agent 管理器。</li>
           <li>用于提问、批准计划和审查变更的交互卡片。</li>
           <li>按行的审查评论，并发送给 Agent。</li>
+          <li>定时例程：在指定时间或按指定频率启动提示词或看板循环。</li>
           <li>通过 Telegram 远程控制，并可发送文件。</li>
           <li>终端、Docker Compose 以及在 IDE 中打开项目。</li>
             </ul>
@@ -302,16 +324,17 @@
           <li>语音听写：仅支持西班牙语，其在打包版本中的运行情况有待验证。</li>
           <li>界面支持 11 种语言：西班牙语和英语已完整；其余语言中可能存在未翻译的文本。</li>
           <li>Telegram：仅在 Devia 保持打开时可用，只有一个已授权的聊天，且没有交互卡片。</li>
+          <li>例程：只在 Devia 打开时运行，始终为 yolo 模式，不通过 Telegram 通知。</li>
             </ul>
           </div>
           <div class="cap">
             <h3>尚不具备</h3>
             <ul>
-          <li>在界面中创建 commit、执行 push 或打开 pull request。</li>
+          <li>在界面中手动创建提交、推送或打开 pull request：只有带可选 PR 的例程会这样做，且在代码中完成。</li>
           <li>将 GitHub、GitLab、Linear 或 Jira 用作任务来源。</li>
           <li>内置文件编辑器：项目树为只读，文件在您的 IDE 中打开。</li>
           <li>能启动并监督多个工作 Agent 的协调者。目前的并行方式是由您主导的分屏视图。</li>
-          <li>定时或由事件触发的自动化。</li>
+          <li>由事件触发的自动化（webhook、pull request）。</li>
           <li>通过 SSH、在云端或无图形界面地在远程服务器上运行。</li>
           <li>原生移动应用：手机端通过 Telegram 使用。</li>
           <li>用于第三方面板或主题的插件系统。</li>
