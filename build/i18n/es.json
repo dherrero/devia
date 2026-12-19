@@ -52,6 +52,11 @@
         "body": "Estado del repositorio, diffs en línea y cambio de rama. Comenta líneas del diff y se las envías al agente como revisión. Hasta cuatro agentes en paralelo, cada uno aislado en su propio git worktree."
       },
       {
+        "id": "rutinas",
+        "title": "Rutinas programadas",
+        "body": "Programa trabajo de IA que Devia lanza solo: una vez, a diario, cada semana, cada N horas o con cron. Un prompt libre o el ciclo de un kanban reutilizable, en su propio worktree y con PR opcional, mientras Devia esté abierto."
+      },
+      {
         "id": "remoto",
         "title": "Remoto y plataforma",
         "body": "Dirige tus agentes desde Telegram, con envío de ficheros, mientras Devia esté abierto. Terminal integrado, Docker Compose y apertura en tu IDE, en Windows, macOS y Linux."
@@ -231,6 +236,16 @@
             ]
           },
           {
+            "title": "Rutinas programadas",
+            "items": [
+              "Programa una rutina para que Devia lance un agente sin que estés delante: una vez, a diario, cada semana, cada N horas o con una expresión cron, en tu hora local.",
+              "La acción es un prompt libre o el ciclo de un spec de kanban: cada ejecución avanza las tareas del tablero y, al terminar una rutina recurrente, Devia las devuelve al backlog para la siguiente vuelta.",
+              "Cada ejecución es una sesión en segundo plano, con su propio historial (las últimas 50) y sin competir con la tuya. Puedes pausar una rutina o lanzarla al momento.",
+              "Opcionalmente corre en su propio git worktree y, cuando el trabajo se completa, Devia hace el commit y el push, abre el pull request con <code>gh</code> y limpia el worktree.",
+              "Se ejecuta siempre en modo yolo, sin pedir permisos, y solo mientras Devia esté abierto. No avisa por Telegram."
+            ]
+          },
+          {
             "title": "Git y revisión",
             "items": [
               "Estado del repositorio en vivo en el pie (rama, cambios sin commitear, commits por detrás) y selector de ramas con búsqueda; el pull es siempre fast-forward.",
@@ -238,7 +253,7 @@
               "Haz clic en cualquier línea del diff para escribir un comentario; puedes dejar varios, editarlos o borrarlos.",
               "Enviar a revisar convierte los comentarios en un prompt <code>revisa:</code> (fichero, línea y comentario) que queda en el compositor para que lo envíes al agente.",
               "Instantáneas con restauración de la configuración de MCP, skills y sub-agentes antes de modificarla.",
-              "Los commits, los push y los pull requests los hace el agente con sus propias herramientas: Devia no los crea por sí mismo."
+              "Los commits, los push y los pull requests los hace el agente con sus propias herramientas. Devia solo los hace por sí mismo al final de una rutina con PR opcional."
             ]
           },
           {
@@ -283,6 +298,7 @@
           "Gestor de MCP, de skills y de sub-agentes.",
           "Tarjetas interactivas para preguntar, aprobar planes y revisar cambios.",
           "Comentarios de revisión por línea enviados al agente.",
+          "Rutinas programadas: lanzar prompts o ciclos de kanban a una hora o con una frecuencia.",
           "Control remoto por Telegram, con envío de ficheros.",
           "Terminal, Docker Compose y apertura en IDEs."
         ],
@@ -294,14 +310,15 @@
           "Agentes propios: solo los que hablan ACP.",
           "Dictado por voz: solo en español, y su funcionamiento en la versión empaquetada está pendiente de verificar.",
           "Interfaz en 11 idiomas: español e inglés están completos; en el resto puede haber textos sin traducir.",
-          "Telegram: solo mientras Devia está abierto, con un único chat autorizado, y sin tarjetas interactivas."
+          "Telegram: solo mientras Devia está abierto, con un único chat autorizado, y sin tarjetas interactivas.",
+          "Rutinas: solo corren con Devia abierto, siempre en modo yolo y sin avisos por Telegram."
         ],
         "missing": [
-          "Crear commits, hacer push o abrir pull requests desde la interfaz.",
+          "Crear commits, hacer push o abrir pull requests a mano desde la interfaz: solo una rutina con PR opcional lo hace, en código.",
           "Usar GitHub, GitLab, Linear o Jira como fuente de tareas.",
           "Editor de ficheros integrado: el árbol del proyecto es de solo lectura y los ficheros se abren en tu IDE.",
           "Un coordinador que lance y supervise varios agentes trabajadores. Hoy el paralelismo es la vista dividida, dirigida por ti.",
-          "Automatizaciones programadas o disparadas por eventos.",
+          "Automatizaciones disparadas por eventos (webhooks, pull requests).",
           "Ejecutar en servidores remotos por SSH, en la nube o sin interfaz gráfica.",
           "Una app móvil nativa: el móvil se usa a través de Telegram.",
           "Un sistema de plugins para paneles o temas de terceros.",
@@ -406,7 +423,10 @@
       "remoto": "Control remoto por Telegram en Configuración",
       "arbol": "Explorador de archivos del proyecto con el estado de git",
       "apariencia": "Temas: Violet y Navy, claro y oscuro",
-      "tema": "La app en tema oscuro"
+      "tema": "La app en tema oscuro",
+      "rutinas": "Rutinas del proyecto con su historial de ejecuciones",
+      "rutinasFormulario": "Formulario de una rutina: acción, horario, agente y worktree",
+      "rutinasEjecucion": "Sesión de una ejecución de rutina en segundo plano"
     }
   },
   "descargas": {
