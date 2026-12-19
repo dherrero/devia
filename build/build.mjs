@@ -229,6 +229,8 @@ const CAPTURES = {
   rutinas: demo('rutinas'),
   rutinasFormulario: demo('rutinas-formulario'),
   rutinasEjecucion: demo('rutinas-ejecucion'),
+  editor: demo('editor'),
+  memoria: demo('memoria'),
   arbol: demo('arbol'),
   apariencia: demo('apariencia'),
   tema: demo('tema'),
@@ -337,7 +339,7 @@ function renderDocs(t, ctx) {
     .join('\n');
 
   // Captures shown after a feature group (index in `groups`).
-  const GROUP_FIGURES = { 0: ['agentes', 'chat'], 1: ['dividida'], 2: ['grafo'], 3: ['kanban', 'metodologia', 'herramientas'], 4: ['rutinas', 'rutinasFormulario', 'rutinasEjecucion'], 5: ['cambios', 'comentarios', 'revisa', 'ramas'], 6: ['mcp'], 7: ['remoto'], 8: ['arbol', 'apariencia', 'tema'] };
+  const GROUP_FIGURES = { 0: ['agentes', 'chat'], 1: ['dividida'], 2: ['grafo'], 3: ['kanban', 'metodologia', 'herramientas'], 4: ['rutinas', 'rutinasFormulario', 'rutinasEjecucion'], 5: ['cambios', 'comentarios', 'revisa', 'ramas'], 6: ['memoria'], 7: ['mcp'], 8: ['remoto'], 9: ['arbol', 'editor', 'apariencia', 'tema'] };
   const figure = (key) => `        <figure class="doc-figure">
           ${captureImg(ctx, key, d.figures[key])}
           <figcaption>${text(d.figures[key])}</figcaption>
