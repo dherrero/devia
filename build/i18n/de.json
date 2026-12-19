@@ -207,7 +207,9 @@
               "Mit Claude Code setzt Devia die Sitzung nach einem Nutzungslimit selbst fort, solange die App geöffnet bleibt.",
               "Genutzter Kontext, Kosten, Tokens und Kompaktierungen jeder Sitzung, lokal berechnet.",
               "Instruktionswarteschlange pro Projekt: Prompts einreihen, während der Agent arbeitet, per Drag-and-drop neu anordnen, pausieren und fortsetzen.",
-              "Die Aufrufe der Sub-Agenten von Claude Code erscheinen verschachtelt im Chat."
+              "Die Aufrufe der Sub-Agenten von Claude Code erscheinen verschachtelt im Chat.",
+              "Agent pro Projekt und pro Sitzung: Der der Sitzung gewinnt, dann der des Projekts, zuletzt der globale aus den Einstellungen.",
+              "Wenn ein Agent scheitert, erklärt Devia, was passiert ist, warum und was zu tun ist, mit Aktionen im Chat. Geprüft mit Claude Code, Pi und OpenCode; bei den übrigen nicht mit dem echten CLI verifiziert."
             ]
           },
           {
@@ -233,7 +235,9 @@
               "Kanban pro Projekt mit Specs, Aufgaben und Abhängigkeiten, die der Agent per MCP liest und aktualisiert (<code>devia-kanban</code>). Der Zustand liegt außerhalb des Repositorys.",
               "Devia Method: eine eigene Entwicklungsmethode (Skills und Start-Prompt), die Devia an alle Agenten ausliefert und die sich pro Projekt aktivieren lässt.",
               "Interaktive Karten für jeden Agenten: Fragen, Plan-Freigaben, Änderungs-Reviews, Bestätigungen und Auswahl. Nur auf dem Desktop.",
-              "Verwaltung von Skills, lokal oder von GitHub, und von wiederverwendbaren Sub-Agenten, die Devia mit jedem CLI synchronisiert."
+              "Verwaltung von Skills, lokal oder von GitHub, und von wiederverwendbaren Sub-Agenten, die Devia mit jedem CLI synchronisiert.",
+              "Beim Schließen einer Aufgabe, beim Genehmigen eines Plans oder am Ende einer Spec schlägt Devia einen sauberen Schnitt vor, wenn der Kontext voll ist: Es speichert einen Kontrollpunkt und bietet an, in einer neuen Sitzung weiterzumachen.",
+              "Ein Agent kann die Arbeit einer Aufgabe an einen anderen installierten Agenten übergeben, und zwei Agenten können dieselbe Änderung getrennt prüfen. Das ist standardmäßig aus und nur mit Simulationen getestet."
             ]
           },
           {
@@ -258,6 +262,15 @@
             ]
           },
           {
+            "title": "Sicherheit und Kontrolle",
+            "items": [
+              "Was ein Agent im Gedächtnis speichert, wartet in den Einstellungen im Abschnitt Gedächtnis auf deine Genehmigung: genehmigen, bearbeiten oder ablehnen. Bis dahin erinnert sich kein Agent daran. Es ist standardmäßig aktiv und ein Filter, keine Sandbox.",
+              "Bevor ein Skill oder ein MCP-Server installiert wird, prüft Devia ihn und zeigt, was es findet; schwere Funde verlangen eine ausdrückliche Bestätigung. Es ist ein Detektor, keine Garantie.",
+              "Warnungen vor riskanten Aufrufen jedes Agenten (rekursives Löschen, Force-Push, harter Reset, Schreiben von Geheimnissen): Devia warnt oder stoppt den Lauf je nach Regel. Es greift nach dem Aufruf des Agenten ein und ist daher keine Sandbox.",
+              "Auditprotokoll jedes Tool-Calls, gespeichert im Benutzerdatenordner der Anwendung."
+            ]
+          },
+          {
             "title": "MCP-Server",
             "items": [
               "Manager für Model-Context-Protocol-Server mit einem Start-Katalog: Server installieren, aktivieren und testen. Devia schreibt die Konfiguration im nativen Format von 9 Agenten.",
@@ -269,7 +282,9 @@
             "items": [
               "Starte Ausführungen, wechsle Modus oder Agent, frage den Status ab (Branch, genutzter Kontext, Kosten) und chatte per Telegram mit dem Agenten.",
               "Anhänge an den Agenten senden und vom Agenten erzeugte Dateien empfangen. Optionale Spiegelung des Desktop-Gesprächs.",
-              "Funktioniert nur, solange Devia geöffnet ist, und bedient einen einzigen autorisierten Chat. Interaktive Karten werden in Telegram nicht angezeigt: Der Agent fragt per Text."
+              "Fragen, Bestätigungen, die Agentenzuweisung und die Plangenehmigung erreichen Telegram als Schaltflächen. Änderungsprüfung und Dateiauswahl gibt es nur auf dem Desktop.",
+              "Läuft der Claude-Code-Login ab, schickt Devia dir den Anmeldelink im Chat und nimmt den Code entgegen, den du einfügst.",
+              "Es funktioniert nur, solange Devia geöffnet ist, und bedient genau einen autorisierten Chat."
             ]
           },
           {
@@ -279,10 +294,10 @@
               "Docker-Compose-Orchestrierung: deploy, down und logs pro Projekt.",
               "Anhänge beliebigen Typs (bis zu 50 MB pro Datei) und Archiv der vom Agenten erzeugten Dateien.",
               "Lokales Diktat per Sprache; derzeit nur auf Spanisch.",
-              "Audit-Log jedes Tool-Calls.",
               "Automatische Aktualisierung der Installationen (unter Linux nur mit AppImage).",
               "Helles oder dunkles Theme, die Familien Violet und Navy und optional eckige Rahmen.",
-              "Datei-Explorer des Projekts mit dem Git-Status jeder Datei."
+              "Dateiexplorer des Projekts mit dem Git-Status jeder Datei; ein Klick öffnet die Datei im integrierten Editor.",
+              "Integrierter Editor (CodeMirror 6), um eine Datei ohne Agenten-Tokens zu ändern: manuelles Speichern, Warnung, wenn sich die Datei auf der Platte geändert hat, nur UTF-8 bis 1 MiB, ohne Autospeichern sowie ohne Anlegen, Umbenennen oder Löschen."
             ]
           }
         ]
@@ -301,7 +316,10 @@
           "Zeilenweise Review-Kommentare, die an den Agenten gesendet werden.",
           "Geplante Routinen: Prompts oder Kanban-Zyklen zu einer Uhrzeit oder mit einer Frequenz starten.",
           "Fernsteuerung per Telegram, mit Dateiversand.",
-          "Terminal, Docker Compose und Öffnen in IDEs."
+          "Terminal, Docker Compose und Öffnen in IDEs.",
+          "Projektdateien mit dem integrierten Editor bearbeiten: manuelles Speichern, nur UTF-8 bis 1 MiB, ohne Autospeichern sowie ohne Anlegen, Umbenennen oder Löschen. In der gepackten Version noch nicht verifiziert.",
+          "Den Agenten pro Projekt und pro Sitzung wählen und Agentenfehler erklären.",
+          "Das vom Agenten gespeicherte Gedächtnis genehmigen, Skills und MCP-Server vor der Installation prüfen und vor riskanten Aufrufen warnen (Detektoren, keine Sandbox)."
         ],
         "partial": [
           "Sitzungen importieren: nur von Claude Code, Codex und Grok.",
@@ -311,14 +329,13 @@
           "Eigene Agenten: nur solche, die ACP sprechen.",
           "Diktat per Sprache: nur auf Spanisch, und die Funktion in der paketierten Version muss noch verifiziert werden.",
           "Oberfläche in 11 Sprachen: Spanisch und Englisch sind vollständig; in den übrigen kann es unübersetzte Texte geben.",
-          "Telegram: nur solange Devia geöffnet ist, mit einem einzigen autorisierten Chat und ohne interaktive Karten.",
-          "Routinen: Sie laufen nur, solange Devia geöffnet ist, immer im Yolo-Modus und ohne Telegram-Hinweise."
+          "Telegram: nur solange Devia geöffnet ist, mit einem einzigen autorisierten Chat und ohne Änderungsprüfung oder Dateiauswahl (nur Desktop).",
+          "Routinen: Sie laufen nur, solange Devia geöffnet ist, immer im Yolo-Modus und ohne Telegram-Hinweise.",
+          "Worker anderer Agenten und Prüfung durch zwei Agenten: Sie existieren, sind standardmäßig aus und nur mit Simulationen getestet."
         ],
         "missing": [
           "Commits erstellen, pushen oder Pull Requests von Hand über die Oberfläche öffnen: Nur eine Routine mit optionalem PR tut das, im Code.",
           "GitHub, GitLab, Linear oder Jira als Aufgabenquelle nutzen.",
-          "Integrierter Dateieditor: Der Projektbaum ist schreibgeschützt und Dateien öffnen sich in deiner IDE.",
-          "Ein Koordinator, der mehrere Worker-Agenten startet und überwacht. Heute ist die Parallelität die geteilte Ansicht, von dir gesteuert.",
           "Durch Ereignisse ausgelöste Automatisierungen (Webhooks, Pull Requests).",
           "Ausführung auf Remote-Servern per SSH, in der Cloud oder ohne grafische Oberfläche.",
           "Eine native Mobile-App: Das Smartphone nutzt du über Telegram.",
@@ -338,8 +355,20 @@
             "content": "Konfiguration: Workspace, aktiver Agent, Sprache… (Geheimnisse wie das Telegram-Token werden verschlüsselt gespeichert)"
           },
           {
+            "path": "<code>state.json</code>",
+            "content": "App-Zustand: angeheftete Projekte und bevorzugter Agent jedes Projekts"
+          },
+          {
+            "path": "<code>queues.json</code>",
+            "content": "Warteschlange offener Anweisungen"
+          },
+          {
+            "path": "<code>routines.json</code>",
+            "content": "Geplante Routinen und ihr Laufverlauf"
+          },
+          {
             "path": "<code>projects/&lt;schlüssel&gt;/</code>",
-            "content": "Daten pro Projekt: Kanban-Board (<code>kanban.json</code>), Gedächtnis (<code>memory.json</code>) und Chat-Verlauf (<code>session-&lt;id&gt;.json</code>)"
+            "content": "Daten pro Projekt: Kanban-Board (<code>kanban.json</code>), Gedächtnis (<code>memory.json</code>), was der Agent vorschlägt und du noch nicht genehmigt hast (<code>memory-pending.json</code>) und der Chatverlauf (<code>session-&lt;id&gt;.json</code>)"
           },
           {
             "path": "<code>memory-global.json</code>",
@@ -364,6 +393,14 @@
           {
             "path": "<code>outbox-archive/</code>",
             "content": "Vom Agenten erzeugte Dateien"
+          },
+          {
+            "path": "<code>code-graph/</code>",
+            "content": "Code-Graph-Indizes jedes Projekts"
+          },
+          {
+            "path": "<code>kits/</code>",
+            "content": "Heruntergeladene Starter-Kits, etwa Devia Method"
           }
         ],
         "outro": "Um dein Devia zu sichern, genügt es, diesen Ordner zu kopieren. Ihn zu löschen setzt die App in den Ausgangszustand zurück. Das Audit-Log der Tool-Calls wird getrennt im Benutzerdatenordner der Anwendung gespeichert."
@@ -427,7 +464,9 @@
       "tema": "Die App im dunklen Theme",
       "rutinas": "Routinen des Projekts mit dem Verlauf ihrer Läufe",
       "rutinasFormulario": "Formular einer Routine: Aktion, Zeitplan, Agent und Worktree",
-      "rutinasEjecucion": "Sitzung eines Routinelaufs im Hintergrund"
+      "rutinasEjecucion": "Sitzung eines Routinelaufs im Hintergrund",
+      "editor": "Integrierter Editor mit geöffneter Projektdatei und Dateiexplorer",
+      "memoria": "Einstellungen, Gedächtnis: vom Agenten vorgeschlagene Lektionen, die auf deine Genehmigung warten"
     }
   },
   "descargas": {

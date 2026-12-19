@@ -207,7 +207,9 @@
               "Com o Claude Code, o Devia retoma a sessão sozinho após um limite de utilização, enquanto a app continuar aberta.",
               "Contexto usado, custo, tokens e compactações de cada sessão, calculados em local.",
               "Fila de instruções por projeto: põe prompts em fila enquanto o agente trabalha, reordena-os arrastando e largando, pausa e retoma.",
-              "As chamadas dos subagentes do Claude Code aparecem aninhadas no chat."
+              "As chamadas dos subagentes do Claude Code aparecem aninhadas no chat.",
+              "Agente por projeto e por sessão: vale o da sessão, depois o do projeto e por último o global das Configurações.",
+              "Quando um agente falha, o Devia explica o que aconteceu, por quê e o que fazer, com ações no chat. Conferido com Claude Code, Pi e OpenCode; nos demais, sem verificar com o CLI real."
             ]
           },
           {
@@ -233,7 +235,9 @@
               "Kanban por projeto com specs, tarefas e dependências que o agente lê e atualiza por MCP (<code>devia-kanban</code>). O estado vive fora do repositório.",
               "Devia Method: um método de desenvolvimento próprio (skills e prompt de arranque) que o Devia entrega a todos os agentes, ativável por projeto.",
               "Cartões interativos para qualquer agente: perguntas, aprovação de planos, revisão de alterações, confirmações e seleção. Só em secretária.",
-              "Gestor de skills, locais ou a partir do GitHub, e de subagentes reutilizáveis que o Devia sincroniza com cada CLI."
+              "Gestor de skills, locais ou a partir do GitHub, e de subagentes reutilizáveis que o Devia sincroniza com cada CLI.",
+              "Ao fechar uma tarefa, aprovar um plano ou terminar uma spec, o Devia sugere um corte limpo se o contexto estiver cheio: salva um ponto de controle e oferece continuar em uma sessão nova.",
+              "Um agente pode passar o trabalho de uma tarefa a outro agente instalado, e dois agentes podem revisar a mesma mudança separadamente. Vem desativado por padrão e só foi testado com simulações."
             ]
           },
           {
@@ -258,6 +262,15 @@
             ]
           },
           {
+            "title": "Segurança e controle",
+            "items": [
+              "O que um agente guarda na memória espera a sua aprovação em Configurações, seção Memória: aprove, edite ou rejeite. Até lá nenhum agente o lembra. Vem ativado por padrão e é um filtro, não um sandbox.",
+              "Antes de instalar uma skill ou um servidor MCP, o Devia o analisa e mostra o que encontra; achados graves exigem a sua confirmação explícita. É um detector, não uma garantia.",
+              "Avisos sobre chamadas de risco de qualquer agente (exclusões recursivas, force-push, reset duro, escrita de segredos): o Devia avisa ou interrompe a execução conforme a regra. Age depois da chamada do agente, então não é um sandbox.",
+              "Registro de auditoria de cada tool-call, guardado na pasta de dados do usuário do aplicativo."
+            ]
+          },
+          {
             "title": "Servidores MCP",
             "items": [
               "Gestor de servidores Model Context Protocol com um catálogo inicial: instala, ativa e testa servidores. O Devia escreve a configuração no formato nativo de 9 agentes.",
@@ -269,7 +282,9 @@
             "items": [
               "Lança execuções, muda de modo ou de agente, consulta o estado (ramo, contexto usado, custo) e conversa com o agente a partir do Telegram.",
               "Envio de anexos ao agente e receção dos ficheiros que ele gera. Espelho opcional da conversa de secretária.",
-              "Só funciona enquanto o Devia está aberto e atende um único chat autorizado. Os cartões interativos não aparecem no Telegram: o agente pergunta em texto."
+              "Perguntas, confirmações, atribuição de agentes e aprovação de planos chegam ao Telegram como botões. A revisão de mudanças e a escolha de arquivos só existem no desktop.",
+              "Se o login do Claude Code expirar, o Devia envia o link de acesso pelo chat e recebe o código que você colar.",
+              "Só funciona enquanto o Devia estiver aberto e atende um único chat autorizado."
             ]
           },
           {
@@ -279,10 +294,10 @@
               "Orquestração de Docker Compose: deploy, down e logs por projeto.",
               "Anexos de qualquer tipo (até 50 MB por ficheiro) e arquivo dos ficheiros que o agente gera.",
               "Ditado por voz local; hoje só em espanhol.",
-              "Registo de auditoria de cada tool-call.",
               "Atualização automática das instalações (em Linux, só com AppImage).",
               "Tema claro ou escuro, famílias Violet e Navy e esquinas retas opcionais.",
-              "Explorador de ficheiros do projeto com o estado git de cada ficheiro."
+              "Explorador de arquivos do projeto com o estado do git de cada arquivo; um clique abre o arquivo no editor integrado.",
+              "Editor integrado (CodeMirror 6) para mexer em um arquivo sem gastar tokens do agente: salvamento manual, aviso se o arquivo mudou no disco, apenas UTF-8 até 1 MiB e sem salvamento automático nem criar, renomear ou excluir."
             ]
           }
         ]
@@ -301,7 +316,10 @@
           "Comentários de revisão por linha enviados ao agente.",
           "Rotinas agendadas: iniciar prompts ou ciclos de kanban em um horário ou com uma frequência.",
           "Controlo remoto por Telegram, com envio de ficheiros.",
-          "Terminal, Docker Compose e abertura em IDEs."
+          "Terminal, Docker Compose e abertura em IDEs.",
+          "Editar arquivos do projeto com o editor integrado: salvamento manual, apenas UTF-8 até 1 MiB, sem salvamento automático nem criar, renomear ou excluir. Ainda sem verificar na versão empacotada.",
+          "Escolher o agente por projeto e por sessão e explicar os erros dos agentes.",
+          "Aprovar a memória que o agente guarda, analisar skills e servidores MCP antes de instalá-los e avisar sobre chamadas de risco (detectores, não um sandbox)."
         ],
         "partial": [
           "Importar sessões: só do Claude Code, Codex e Grok.",
@@ -311,14 +329,13 @@
           "Agentes próprios: só os que falam ACP.",
           "Ditado por voz: só em espanhol, e o seu funcionamento na versão empacotada está por verificar.",
           "Interface em 11 idiomas: espanhol e inglês estão completos; nos restantes pode haver textos por traduzir.",
-          "Telegram: só enquanto o Devia está aberto, com um único chat autorizado, e sem cartões interativos.",
-          "Rotinas: só rodam com o Devia aberto, sempre em modo yolo e sem avisos pelo Telegram."
+          "Telegram: só enquanto o Devia estiver aberto, com um único chat autorizado e sem revisão de mudanças nem escolha de arquivos (só no desktop).",
+          "Rotinas: só rodam com o Devia aberto, sempre em modo yolo e sem avisos pelo Telegram.",
+          "Workers de outros agentes e revisão por dois agentes: existem, vêm desativados por padrão e só foram testados com simulações."
         ],
         "missing": [
           "Criar commits, fazer push ou abrir pull requests à mão pela interface: só uma rotina com PR opcional faz isso, no código.",
           "Usar GitHub, GitLab, Linear ou Jira como fonte de tarefas.",
-          "Editor de ficheiros integrado: a árvore do projeto é só de leitura e os ficheiros abrem-se no teu IDE.",
-          "Um coordenador que lance e supervisione vários agentes trabalhadores. Hoje o paralelismo é a vista dividida, dirigida por ti.",
           "Automações disparadas por eventos (webhooks, pull requests).",
           "Executar em servidores remotos por SSH, na nuvem ou sem interface gráfica.",
           "Uma app móvel nativa: o telemóvel usa-se através do Telegram.",
@@ -338,8 +355,20 @@
             "content": "Configuração: workspace, agente ativo, idioma… (os segredos, como o token do Telegram, são guardados cifrados)"
           },
           {
+            "path": "<code>state.json</code>",
+            "content": "Estado do app: projetos fixados e agente preferido de cada projeto"
+          },
+          {
+            "path": "<code>queues.json</code>",
+            "content": "Fila de instruções pendentes"
+          },
+          {
+            "path": "<code>routines.json</code>",
+            "content": "Rotinas agendadas e o histórico das suas execuções"
+          },
+          {
             "path": "<code>projects/&lt;chave&gt;/</code>",
-            "content": "Dados por projeto: quadro Kanban (<code>kanban.json</code>), memória (<code>memory.json</code>) e histórico de chat (<code>session-&lt;id&gt;.json</code>)"
+            "content": "Dados por projeto: quadro Kanban (<code>kanban.json</code>), memória (<code>memory.json</code>), o que o agente propõe e você ainda não aprovou (<code>memory-pending.json</code>) e o histórico do chat (<code>session-&lt;id&gt;.json</code>)"
           },
           {
             "path": "<code>memory-global.json</code>",
@@ -364,6 +393,14 @@
           {
             "path": "<code>outbox-archive/</code>",
             "content": "Ficheiros gerados pelo agente"
+          },
+          {
+            "path": "<code>code-graph/</code>",
+            "content": "Índices do grafo de código de cada projeto"
+          },
+          {
+            "path": "<code>kits/</code>",
+            "content": "Kits iniciais baixados, como o Devia Method"
           }
         ],
         "outro": "Para fazer uma cópia de segurança do teu Devia basta copiar essa pasta. Apagá-la devolve a app ao seu estado inicial. O registo de auditoria das tool-calls é guardado à parte, na pasta de dados de utilizador da aplicação."
@@ -427,7 +464,9 @@
       "tema": "A app no tema escuro",
       "rutinas": "Rotinas do projeto com o histórico de execuções",
       "rutinasFormulario": "Formulário de uma rotina: ação, horário, agente e worktree",
-      "rutinasEjecucion": "Sessão de uma execução de rotina em segundo plano"
+      "rutinasEjecucion": "Sessão de uma execução de rotina em segundo plano",
+      "editor": "Editor integrado com um arquivo do projeto aberto e o explorador de arquivos",
+      "memoria": "Configurações, Memória: lições propostas pelo agente aguardando a sua aprovação"
     }
   },
   "descargas": {
