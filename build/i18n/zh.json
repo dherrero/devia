@@ -482,7 +482,8 @@
         "desc": "适用于 Windows 10/11（x64）的 NSIS 安装包，可选择安装目录。",
         "btn": "下载 .exe",
         "soon": "即将推出",
-        "hint": "如果 SmartScreen 显示警告，请点击「更多信息 → 仍要运行」。"
+        "hint": "如果 SmartScreen 显示警告，请点击「更多信息 → 仍要运行」。",
+        "signing": "安装程序已使用 <a href=\"https://signpath.org\" rel=\"noopener\">SignPath Foundation</a> 提供的证书签名：免费代码签名由 <a href=\"https://signpath.io\" rel=\"noopener\">SignPath.io</a> 提供。<a href=\"https://github.com/dherrero/devia-app/blob/main/README.en.md#code-signing-policy\" rel=\"noopener\">代码签名政策</a>。"
       },
       "macos": {
         "title": "macOS",
