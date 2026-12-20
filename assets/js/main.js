@@ -72,6 +72,19 @@
       });
     }
 
+    // Theme: follows the system until the visitor picks one (kept in localStorage.deviaTheme).
+    var themeBtn = document.querySelector('.theme-toggle');
+    if (themeBtn) {
+      themeBtn.addEventListener('click', function () {
+        var root = document.documentElement;
+        var current = root.getAttribute('data-theme') ||
+          (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        var next = current === 'dark' ? 'light' : 'dark';
+        root.setAttribute('data-theme', next);
+        try { localStorage.setItem('deviaTheme', next); } catch (e) { /* storage unavailable */ }
+      });
+    }
+
     var select = document.querySelector('.lang-select');
     if (select) {
       select.addEventListener('change', function () {

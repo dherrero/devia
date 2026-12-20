@@ -62,6 +62,17 @@ a:hover { text-decoration-color: var(--color-accent); }
 .nav-links > a:not(.key):hover, .nav-links > a[aria-current="page"]:not(.key) { border-bottom-color: var(--color-accent); }
 .nav-links > a.github-link { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; padding: 0; border-bottom: 0; color: var(--color-ink); }
 .nav-links > a.github-link:hover { color: var(--color-accent); }
+.theme-toggle { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; padding: 0; border: 0; background: none; cursor: pointer; color: var(--color-ink); }
+.theme-toggle:hover { color: var(--color-accent); }
+.theme-toggle:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; transition: none; }
+/* shows the icon of the theme you would switch to: moon in light, sun in dark */
+.theme-toggle .icon-sun { display: none; }
+:root[data-theme="dark"] .theme-toggle .icon-sun { display: block; }
+:root[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .theme-toggle .icon-sun { display: block; }
+  :root:not([data-theme="light"]) .theme-toggle .icon-moon { display: none; }
+}
 .nav-links a:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; transition: none; }
 .nav-toggle { display: none; }
 .lang-select {
@@ -83,7 +94,7 @@ a:hover { text-decoration-color: var(--color-accent); }
   .nav-toggle { display: inline-flex; }
   .nav-links { display: none; flex-direction: column; align-items: stretch; width: 100%; gap: var(--space-md); padding-block: var(--space-md); border-top: var(--rule-hair) solid var(--color-rule); }
   .nav.nav-open .nav-links { display: flex; }
-  .nav-links > a.github-link { align-self: flex-start; }
+  .nav-links > a.github-link, .theme-toggle { align-self: flex-start; }
 }
 
 /* -------------------------------------------------------------------- hero */

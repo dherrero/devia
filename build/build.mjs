@@ -129,6 +129,7 @@ function head(t, ctx, { title, description, pageKey }) {
 ${alternates.join('\n')}
   <link rel="icon" type="image/png" href="${ctx.asset('img/devia.png')}">
   <link rel="stylesheet" href="${ctx.asset('css/styles.css')}">
+  <script>${THEME_BOOT}</script>
   <script>window.DEVIA_ROOT = '${ctx.deviaRoot}';</script>
   <script>window.DEVIA_I18N = ${JSON.stringify(dynamic)};</script>
   <script defer src="${ctx.asset('js/main.js')}"></script>
@@ -152,6 +153,13 @@ ${options}
 const GITHUB_URL = 'https://github.com/dherrero/devia-app';
 const GITHUB_MARK = '<svg viewBox="0 0 16 16" width="22" height="22" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>';
 
+// Applies the visitor's saved theme before first paint (no flash). No saved theme: the system decides.
+const THEME_BOOT = "try{var t=localStorage.getItem('deviaTheme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}";
+const THEME_ICON = (cls, d) => `<svg class="${cls}" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+const THEME_MARK =
+  THEME_ICON('icon-moon', '<path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/>') +
+  THEME_ICON('icon-sun', '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>');
+
 function header(t, ctx, pageKey) {
   const cur = (key) => (key === pageKey ? ' aria-current="page"' : '');
   return `  <header class="site-header">
@@ -166,6 +174,7 @@ function header(t, ctx, pageKey) {
         <a href="${pagePath(ctx.prefix, ctx.lang, 'docs')}"${cur('docs')}>${text(t.common.nav.docs)}</a>
 ${langSwitcher(t, ctx, pageKey)}
         <a class="github-link" href="${GITHUB_URL}" target="_blank" rel="noopener" aria-label="${attr(t.common.githubLabel)}" title="${attr(t.common.githubLabel)}">${GITHUB_MARK}</a>
+        <button class="theme-toggle" type="button" aria-label="${attr(t.common.themeLabel)}" title="${attr(t.common.themeLabel)}">${THEME_MARK}</button>
         <a href="${pagePath(ctx.prefix, ctx.lang, 'descargas')}" class="key key-sm key-primary"${cur('descargas')}>${text(t.common.nav.download)}</a>
       </div>
     </nav>
@@ -498,6 +507,7 @@ function renderDescargas(t, ctx) {
             <a class="key dl-btn" data-key="win32-x64" href="#" hidden>${text(p.windows.btn)}</a>
             <p class="dl-fallback" data-key="win32-x64">${text(p.windows.soon)}</p>
             <p class="hint">${p.windows.hint}</p>
+            <p class="hint">${p.windows.signing}</p>
           </article>
 
           <article class="platform cut" data-platform="darwin">
@@ -561,6 +571,7 @@ function render404(catalogue) {
   <meta name="color-scheme" content="light dark">
   <title>${text(n.title)}</title>
   <meta name="description" content="${attr(n.message)}">
+  <script>${THEME_BOOT}</script>
   <style>
     /* Hallmark · shape: error page, one centred column · genre: modern-minimal · theme: Cobalt, recoloured with Devia's violet tokens · redesign: full
      * hero: Corridor · nav: none · footer: none · imagery: none · signature: the number 404 set large
@@ -572,9 +583,11 @@ function render404(catalogue) {
       --font-body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
       --space-sm: 12px; --space-xl: 40px;
     }
+    :root[data-theme="light"] { color-scheme: light; }
     @media (prefers-color-scheme: dark) {
-      :root { --color-paper: oklch(9% 0.012 270); --color-ink: oklch(96% 0.004 270); --color-muted: oklch(68% 0.012 270); --color-accent: oklch(72% 0.26 295); --color-accent-ink: oklch(9% 0.012 270); }
+      :root:not([data-theme="light"]) { --color-paper: oklch(9% 0.012 270); --color-ink: oklch(96% 0.004 270); --color-muted: oklch(68% 0.012 270); --color-accent: oklch(72% 0.26 295); --color-accent-ink: oklch(9% 0.012 270); }
     }
+    :root[data-theme="dark"] { color-scheme: dark; --color-paper: oklch(9% 0.012 270); --color-ink: oklch(96% 0.004 270); --color-muted: oklch(68% 0.012 270); --color-accent: oklch(72% 0.26 295); --color-accent-ink: oklch(9% 0.012 270); }
     html, body { overflow-x: clip; }
     body {
       margin: 0; min-height: 100svh; display: grid; place-items: center;

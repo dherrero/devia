@@ -6,6 +6,7 @@
   <meta name="color-scheme" content="light dark">
   <title>Página no encontrada en Devia Desktop</title>
   <meta name="description" content="Esta página no existe.">
+  <script>try{var t=localStorage.getItem('deviaTheme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
   <style>
     /* Hallmark · shape: error page, one centred column · genre: modern-minimal · theme: Cobalt, recoloured with Devia's violet tokens · redesign: full
      * hero: Corridor · nav: none · footer: none · imagery: none · signature: the number 404 set large
@@ -17,9 +18,11 @@
       --font-body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
       --space-sm: 12px; --space-xl: 40px;
     }
+    :root[data-theme="light"] { color-scheme: light; }
     @media (prefers-color-scheme: dark) {
-      :root { --color-paper: oklch(9% 0.012 270); --color-ink: oklch(96% 0.004 270); --color-muted: oklch(68% 0.012 270); --color-accent: oklch(72% 0.26 295); --color-accent-ink: oklch(9% 0.012 270); }
+      :root:not([data-theme="light"]) { --color-paper: oklch(9% 0.012 270); --color-ink: oklch(96% 0.004 270); --color-muted: oklch(68% 0.012 270); --color-accent: oklch(72% 0.26 295); --color-accent-ink: oklch(9% 0.012 270); }
     }
+    :root[data-theme="dark"] { color-scheme: dark; --color-paper: oklch(9% 0.012 270); --color-ink: oklch(96% 0.004 270); --color-muted: oklch(68% 0.012 270); --color-accent: oklch(72% 0.26 295); --color-accent-ink: oklch(9% 0.012 270); }
     html, body { overflow-x: clip; }
     body {
       margin: 0; min-height: 100svh; display: grid; place-items: center;

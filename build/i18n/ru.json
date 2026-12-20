@@ -4,6 +4,7 @@
     "menuLabel": "Открыть меню",
     "langLabel": "Язык",
     "githubLabel": "Devia на GitHub",
+    "themeLabel": "Переключить светлую или тёмную тему",
     "heroVersionLabel": "Последняя версия: v",
     "publishedOn": " · опубликовано ",
     "nav": {
@@ -482,7 +483,8 @@
         "desc": "Установщик NSIS для Windows 10/11 (x64). Позволяет выбрать папку установки.",
         "btn": "Скачать .exe",
         "soon": "Скоро",
-        "hint": "Если SmartScreen покажет предупреждение, нажмите «Подробнее → Выполнить в любом случае»."
+        "hint": "Если SmartScreen покажет предупреждение, нажмите «Подробнее → Выполнить в любом случае».",
+        "signing": "Установщик подписан сертификатом <a href=\"https://signpath.org\" rel=\"noopener\">SignPath Foundation</a>: бесплатная подпись кода от <a href=\"https://signpath.io\" rel=\"noopener\">SignPath.io</a>. <a href=\"https://github.com/dherrero/devia-app/blob/main/README.en.md#code-signing-policy\" rel=\"noopener\">Политика подписи</a>."
       },
       "macos": {
         "title": "macOS",
