@@ -4,6 +4,7 @@
     "menuLabel": "Open menu",
     "langLabel": "Language",
     "githubLabel": "Devia on GitHub",
+    "themeLabel": "Switch light or dark theme",
     "heroVersionLabel": "Latest version: v",
     "publishedOn": " · released on ",
     "nav": {

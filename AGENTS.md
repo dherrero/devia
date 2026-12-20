@@ -86,6 +86,16 @@ Lógica en `assets/js/main.js`:
   idiomas + `x-default` (→ `es`). La detección es solo una conveniencia JS; cada
   página es estática e indexable por separado.
 
+### Tema claro/oscuro
+
+Por defecto el tema sigue `prefers-color-scheme`. La cabecera lleva, tras el icono de
+GitHub, un botón sol/luna (`.theme-toggle`, texto accesible `common.themeLabel`):
+al pulsarlo fija el tema contrario al actual en `<html data-theme>` y lo guarda en
+`localStorage.deviaTheme`, que manda sobre el sistema. Un script inline en `<head>`
+(`THEME_BOOT` en `build.mjs`, también en `404.html`) lo aplica antes de pintar.
+En `tokens.css` los tokens oscuros están **dos veces** (en el `@media` bajo
+`:root:not([data-theme="light"])` y en `:root[data-theme="dark"]`): cámbialos a la vez.
+
 ### Detalles de implementación
 
 - **Tokens de enlace entre páginas:** dentro de los textos traducidos, los enlaces
