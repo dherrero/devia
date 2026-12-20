@@ -1,35 +1,35 @@
 {
   "product": "Devia",
   "channel": "stable",
-  "version": "0.45.0",
-  "pubDate": "2026-12-19T10:24:02.147Z",
-  "notes": "**Full Changelog**: https://github.com/dherrero/devia/compare/v0.44.0...v0.45.0",
+  "version": "0.46.0",
+  "pubDate": "2026-12-20T04:21:21.315Z",
+  "notes": "## What's Changed",
   "notesUrl": "https://dherrero.github.io/devia/descargas/",
   "platforms": {
     "win32-x64": {
-      "url": "https://github.com/dherrero/devia/releases/download/v0.45.0/Devia.Setup.0.45.0.exe",
+      "url": "https://github.com/dherrero/devia/releases/download/v0.46.0/Devia.Setup.0.46.0.exe",
       "sha512": "",
-      "size": 127477600
+      "size": 127463488
     },
     "darwin-x64": {
-      "url": "https://github.com/dherrero/devia/releases/download/v0.45.0/Devia-0.45.0.dmg",
+      "url": "https://github.com/dherrero/devia/releases/download/v0.46.0/Devia-0.46.0.dmg",
       "sha512": "",
-      "size": 148640955
+      "size": 148628233
     },
     "darwin-arm64": {
-      "url": "https://github.com/dherrero/devia/releases/download/v0.45.0/Devia-0.45.0-arm64.dmg",
+      "url": "https://github.com/dherrero/devia/releases/download/v0.46.0/Devia-0.46.0-arm64.dmg",
       "sha512": "",
-      "size": 141494008
+      "size": 141500078
     },
     "linux-x64-appimage": {
-      "url": "https://github.com/dherrero/devia/releases/download/v0.45.0/Devia-0.45.0.AppImage",
+      "url": "https://github.com/dherrero/devia/releases/download/v0.46.0/Devia-0.46.0.AppImage",
       "sha512": "",
-      "size": 140168107
+      "size": 140148145
     },
     "linux-x64-deb": {
-      "url": "https://github.com/dherrero/devia/releases/download/v0.45.0/devia-app_0.45.0_amd64.deb",
+      "url": "https://github.com/dherrero/devia/releases/download/v0.46.0/devia-app_0.46.0_amd64.deb",
       "sha512": "",
-      "size": 110946164
+      "size": 110933280
     }
   }
 }
