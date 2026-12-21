@@ -5,6 +5,7 @@
     "langLabel": "Idioma",
     "githubLabel": "Devia a GitHub",
     "themeLabel": "Canviar el tema clar o fosc",
+    "topLabel": "Tornar a dalt",
     "heroVersionLabel": "Última versió: v",
     "publishedOn": " · publicada el ",
     "nav": {
@@ -17,7 +18,7 @@
       "docs": "Documentació",
       "downloads": "Descàrregues",
       "updates": "Feed d'actualitzacions",
-      "copyright": "© 2026 Dani Herrero · Devia"
+      "copyright": "© 2026 {{author}} · Devia"
     }
   },
   "home": {

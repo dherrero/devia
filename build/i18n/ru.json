@@ -5,6 +5,7 @@
     "langLabel": "Язык",
     "githubLabel": "Devia на GitHub",
     "themeLabel": "Переключить светлую или тёмную тему",
+    "topLabel": "Наверх",
     "heroVersionLabel": "Последняя версия: v",
     "publishedOn": " · опубликовано ",
     "nav": {
@@ -17,7 +18,7 @@
       "docs": "Документация",
       "downloads": "Загрузки",
       "updates": "Лента обновлений",
-      "copyright": "© 2026 Dani Herrero · Devia"
+      "copyright": "© 2026 {{author}} · Devia"
     }
   },
   "home": {

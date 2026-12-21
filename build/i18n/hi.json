@@ -5,6 +5,7 @@
     "langLabel": "भाषा",
     "githubLabel": "GitHub पर Devia",
     "themeLabel": "हल्का या गहरा थीम बदलें",
+    "topLabel": "ऊपर जाएं",
     "heroVersionLabel": "नवीनतम संस्करण: v",
     "publishedOn": " · प्रकाशित ",
     "nav": {
@@ -17,7 +18,7 @@
       "docs": "दस्तावेज़ीकरण",
       "downloads": "डाउनलोड",
       "updates": "अपडेट फ़ीड",
-      "copyright": "© 2026 Dani Herrero · Devia"
+      "copyright": "© 2026 {{author}} · Devia"
     }
   },
   "home": {

@@ -152,4 +152,16 @@
       if (entry && entry.url) el.hidden = true;
     });
   }
+
+  // Floating "back to top" button, shown after scrolling.
+  var toTop = document.querySelector('.to-top');
+  if (toTop) {
+    var toggleTop = function () { toTop.hidden = window.scrollY < 400; };
+    window.addEventListener('scroll', toggleTop, { passive: true });
+    toggleTop();
+    toTop.addEventListener('click', function () {
+      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+    });
+  }
 })();
