@@ -483,8 +483,7 @@
         "desc": "Instalador NSIS para Windows 10/11 (x64). Permite escolher o diretório de instalação.",
         "btn": "Transferir .exe",
         "soon": "Brevemente",
-        "hint": "Se o SmartScreen mostrar um aviso, clica em «Mais informações → Executar mesmo assim».",
-        "signing": "Instalador assinado com um certificado da <a href=\"https://signpath.org\" rel=\"noopener\">SignPath Foundation</a>: assinatura de código gratuita da <a href=\"https://signpath.io\" rel=\"noopener\">SignPath.io</a>. <a href=\"https://github.com/dherrero/devia-app/blob/main/README.en.md#code-signing-policy\" rel=\"noopener\">Política de assinatura</a>."
+        "hint": "Se o SmartScreen mostrar um aviso, clica em «Mais informações → Executar mesmo assim»."
       },
       "macos": {
         "title": "macOS",

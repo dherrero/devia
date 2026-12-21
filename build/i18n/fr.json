@@ -483,8 +483,7 @@
         "desc": "Programme d’installation NSIS pour Windows 10/11 (x64). Permet de choisir le répertoire d’installation.",
         "btn": "Télécharger le .exe",
         "soon": "Bientôt disponible",
-        "hint": "Si SmartScreen affiche un avertissement, cliquez sur « Plus d’informations → Exécuter quand même ».",
-        "signing": "Installateur signé avec un certificat de la <a href=\"https://signpath.org\" rel=\"noopener\">SignPath Foundation</a> : signature de code gratuite fournie par <a href=\"https://signpath.io\" rel=\"noopener\">SignPath.io</a>. <a href=\"https://github.com/dherrero/devia-app/blob/main/README.en.md#code-signing-policy\" rel=\"noopener\">Politique de signature</a>."
+        "hint": "Si SmartScreen affiche un avertissement, cliquez sur « Plus d’informations → Exécuter quand même »."
       },
       "macos": {
         "title": "macOS",

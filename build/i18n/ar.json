@@ -483,8 +483,7 @@
         "desc": "مثبّت NSIS لنظام Windows 10/11 (x64). يتيح اختيار مجلد التثبيت.",
         "btn": "تنزيل .exe",
         "soon": "قريبًا",
-        "hint": "إذا ظهر تحذير من SmartScreen، فاضغط «مزيد من المعلومات ← تشغيل على أي حال».",
-        "signing": "المثبّت موقّع بشهادة من <a href=\"https://signpath.org\" rel=\"noopener\">SignPath Foundation</a>: توقيع برمجي مجاني مقدَّم من <a href=\"https://signpath.io\" rel=\"noopener\">SignPath.io</a>. <a href=\"https://github.com/dherrero/devia-app/blob/main/README.en.md#code-signing-policy\" rel=\"noopener\">سياسة التوقيع</a>."
+        "hint": "إذا ظهر تحذير من SmartScreen، فاضغط «مزيد من المعلومات ← تشغيل على أي حال»."
       },
       "macos": {
         "title": "macOS",
