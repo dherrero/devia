@@ -5,6 +5,7 @@
     "langLabel": "اللغة",
     "githubLabel": "Devia على GitHub",
     "themeLabel": "التبديل بين السمة الفاتحة والداكنة",
+    "topLabel": "العودة إلى الأعلى",
     "heroVersionLabel": "أحدث إصدار: v",
     "publishedOn": " · نُشر في ",
     "nav": {
@@ -17,7 +18,7 @@
       "docs": "التوثيق",
       "downloads": "التنزيلات",
       "updates": "تغذية التحديثات",
-      "copyright": "© 2026 Dani Herrero · Devia"
+      "copyright": "© 2026 {{author}} · Devia"
     }
   },
   "home": {
