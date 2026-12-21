@@ -483,8 +483,7 @@
         "desc": "Windows 10/11 (x64) के लिए NSIS इंस्टॉलर। इंस्टॉलेशन डायरेक्टरी चुनने देता है।",
         "btn": ".exe डाउनलोड करें",
         "soon": "जल्द आ रहा है",
-        "hint": "अगर SmartScreen चेतावनी दिखाए, तो “More info → Run anyway” दबाएँ।",
-        "signing": "इंस्टॉलर पर <a href=\"https://signpath.org\" rel=\"noopener\">SignPath Foundation</a> के प्रमाणपत्र से हस्ताक्षर किया गया है: निःशुल्क कोड साइनिंग <a href=\"https://signpath.io\" rel=\"noopener\">SignPath.io</a> द्वारा। <a href=\"https://github.com/dherrero/devia-app/blob/main/README.en.md#code-signing-policy\" rel=\"noopener\">कोड साइनिंग नीति</a>।"
+        "hint": "अगर SmartScreen चेतावनी दिखाए, तो “More info → Run anyway” दबाएँ।"
       },
       "macos": {
         "title": "macOS",

@@ -483,8 +483,7 @@
         "desc": "NSIS installer for Windows 10/11 (x64). Lets you choose the install directory.",
         "btn": "Download .exe",
         "soon": "Coming soon",
-        "hint": "If SmartScreen shows a warning, click “More info → Run anyway”.",
-        "signing": "Installer signed with a certificate from the <a href=\"https://signpath.org\" rel=\"noopener\">SignPath Foundation</a>: free code signing provided by <a href=\"https://signpath.io\" rel=\"noopener\">SignPath.io</a>. <a href=\"https://github.com/dherrero/devia-app/blob/main/README.en.md#code-signing-policy\" rel=\"noopener\">Code signing policy</a>."
+        "hint": "If SmartScreen shows a warning, click “More info → Run anyway”."
       },
       "macos": {
         "title": "macOS",

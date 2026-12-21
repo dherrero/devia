@@ -507,7 +507,6 @@ function renderDescargas(t, ctx) {
             <a class="key dl-btn" data-key="win32-x64" href="#" hidden>${text(p.windows.btn)}</a>
             <p class="dl-fallback" data-key="win32-x64">${text(p.windows.soon)}</p>
             <p class="hint">${p.windows.hint}</p>
-            <p class="hint">${p.windows.signing}</p>
           </article>
 
           <article class="platform cut" data-platform="darwin">
