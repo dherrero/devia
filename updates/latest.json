@@ -2,7 +2,7 @@
   "product": "Devia",
   "channel": "stable",
   "version": "0.53.0",
-  "pubDate": "2026-12-28T16:33:58.145Z",
+  "pubDate": "2026-12-28T17:49:38.356Z",
   "notes": "**Full Changelog**: https://github.com/dherrero/devia/compare/v0.52.2...v0.53.0",
   "notesUrl": "https://dherrero.github.io/devia/descargas/",
   "platforms": {
@@ -12,14 +12,14 @@
       "size": 164168600
     },
     "darwin-x64": {
-      "url": "",
+      "url": "https://github.com/dherrero/devia/releases/download/v0.53.0/Devia-0.53.0.dmg",
       "sha512": "",
-      "size": 0
+      "size": 196470806
     },
     "darwin-arm64": {
-      "url": "",
+      "url": "https://github.com/dherrero/devia/releases/download/v0.53.0/Devia-0.53.0-arm64.dmg",
       "sha512": "",
-      "size": 0
+      "size": 189339763
     },
     "linux-x64-appimage": {
       "url": "https://github.com/dherrero/devia/releases/download/v0.53.0/Devia-0.53.0.AppImage",
